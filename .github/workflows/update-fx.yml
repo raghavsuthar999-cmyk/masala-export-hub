@@ -1,0 +1,55 @@
+name: Auto-Update Daily FX Rate (Free)
+
+on:
+  schedule:
+    # Runs daily at 09:00 IST (03:30 UTC)
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-fx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch USD rates from Frankfurter API (free, no key) and update data.json
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+
+          url = "https://api.frankfurter.dev/v2/rates?base=usd&quotes=inr,eur,gbp,aed,aud,cad"
+          with urllib.request.urlopen(url, timeout=20) as resp:
+              rates_list = json.loads(resp.read().decode("utf-8"))
+
+          rates = {row["quote"].upper(): row["rate"] for row in rates_list}
+          latest_date = max(row["date"] for row in rates_list)
+
+          with open("data.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          if "INR" in rates:
+              data["meta"]["fxUsdInr"] = round(float(rates["INR"]), 2)
+              data["meta"]["lastVerified"] = latest_date
+              data["meta"]["fxSource"] = f"Frankfurter API ({latest_date})"
+          data["meta"]["fxOther"] = {
+              k: round(float(rates[k]), 4)
+              for k in ["EUR", "GBP", "AED", "AUD", "CAD"]
+              if k in rates
+          }
+
+          with open("data.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print("Updated FX:", data["meta"]["fxUsdInr"], "date:", latest_date)
+          PY
+
+      - name: Commit updated data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet data.json || (git add data.json && git commit -m "chore: auto-update daily FX rate" && git push)

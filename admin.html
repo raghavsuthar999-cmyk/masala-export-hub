@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Data Editor (admin.html) — Masala Export Hub</title>
+  <style>
+    :root {
+      --bg: #f8f7f4; --surface: #fff; --alt: #f1eee8; --border: #e2ddd3;
+      --text: #1c1917; --muted: #625b52; --accent: #b45309; --accent-fg: #fff;
+      --ok: #15803d; --err: #b91c1c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.5; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 16px; position: sticky; top: 0; z-index: 20; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    h1 { margin: 0; font-size: 1.1rem; }
+    .muted { color: var(--muted); font-size: 12px; }
+    main { padding: 22px 0 48px; display: flex; flex-direction: column; gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .card h2 { margin: 0 0 6px; font-size: 1rem; }
+    .btn { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 12px; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .btn-danger { color: var(--err); border-color: rgba(185,28,28,0.35); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    input { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px; width: 100%; background: var(--bg); color: var(--text); }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--alt); color: var(--muted); }
+    .status { font-size: 12px; font-weight: 600; color: var(--ok); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div>
+      <h1>Admin Data Editor (100% Free · No Server)</h1>
+      <div class="muted">Edit daily mandi, FX &amp; weekly freight → Download updated <code>data.json</code> → Replace on GitHub/Cloudflare/Netlify</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a href="index.html" class="btn">← Back to Site</a>
+      <label class="btn" style="flex-direction:row;align-items:center;color:var(--text);">
+        Load JSON <input type="file" id="fileInput" accept=".json" style="display:none;" />
+      </label>
+      <button type="button" id="downloadBtn" class="btn btn-primary">Download data.json</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="statusMsg" class="status"></div>
+
+  <div class="card">
+    <h2>1. Daily Metadata &amp; FX Rate (डेली FX व वेरिफाइड तारीख)</h2>
+    <div class="grid">
+      <label>Last Verified Date<input id="mDate" type="date" /></label>
+      <label>USD → INR Rate<input id="mFx" type="number" step="0.01" /></label>
+      <label>FX Source Label<input id="mFxSrc" type="text" /></label>
+      <label>Total Export (USD B)<input id="mTotUsd" type="number" step="0.01" /></label>
+      <label>Total Export (₹ Cr)<input id="mTotInr" type="number" step="0.01" /></label>
+      <label>Curry Powder (MT)<input id="mCurryMt" type="number" step="1" /></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><h2>2. Daily Mandi &amp; Auction Spot Prices (डेली मंडी भाव)</h2><div class="muted">Update from NCDEX Spot &amp; Spices Board e-Auctions</div></div>
+      <button type="button" class="btn" onclick="addRow('mandiPrices', {name:'',hub:'',date:data.meta.lastVerified,inrKg:0,unit:'',url:'https://www.ncdex.com/markets/livespot',label:'NCDEX'})">+ Add Mandi Row</button>
+    </div>
+    <div class="table-wrap"><table id="mandiTable"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><h2>3. Weekly Sea Freight Rates (साप्ताहिक समुद्री भाड़ा)</h2><div class="muted">Update ex-JNPT / Mundra container quotes</div></div>
+      <button type="button" class="btn" onclick="addRow('seaFreight', {dest:'',transit:'',lcl:'',f20:'',f40:'',basis:''})">+ Add Lane</button>
+    </div>
+    <div class="table-wrap"><table id="seaTable"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><h2>4. Weekly Air Freight Rates (साप्ताहिक एयर भाड़ा)</h2></div>
+      <button type="button" class="btn" onclick="addRow('airFreight', {dest:'',transit:'',rate:''})">+ Add Air Route</button>
+    </div>
+    <div class="table-wrap"><table id="airTable"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><h2>5. Monthly Blended Masala Bulk Prices (मासिक ब्लेंड रेट)</h2></div>
+      <button type="button" class="btn" onclick="addRow('blendedPrices', {name:'',hsn:'2103 90 40',form:'Bulk 25kg',minInr:200,maxInr:350,note:''})">+ Add Blend</button>
+    </div>
+    <div class="table-wrap"><table id="blendTable"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><h2>6. Monthly FOB Whole &amp; Ground Prices (USD / MT)</h2></div>
+      <button type="button" class="btn" onclick="addRow('fobPrices', {name:'',hsn:'',form:'',minUsd:1000,maxUsd:1500,fcl:'15-18 MT',rodtep:'1.0%',status:'Baseline'})">+ Add FOB Spice</button>
+    </div>
+    <div class="table-wrap"><table id="fobTable"></table></div>
+  </div>
+</main>
+
+<script>
+  let data = { meta: { lastVerified: '2026-12-22', fxUsdInr: 92.78, fxSource: 'Manual', fxOther: {} }, mandiPrices: [], seaFreight: [], airFreight: [], blendedPrices: [], fobPrices: [], topSpices: [], curryTrend: [], destinations: [] };
+
+  function setStatus(msg) { document.getElementById('statusMsg').textContent = msg; }
+
+  function renderMeta() {
+    document.getElementById('mDate').value = data.meta.lastVerified || '';
+    document.getElementById('mFx').value = data.meta.fxUsdInr || '';
+    document.getElementById('mFxSrc').value = data.meta.fxSource || '';
+    document.getElementById('mTotUsd').value = data.meta.totalExportUsdB || '';
+    document.getElementById('mTotInr').value = data.meta.totalExportInrCr || '';
+    document.getElementById('mCurryMt').value = data.meta.curryPowderMt || '';
+  }
+
+  function renderEditableTable(tableId, key, cols) {
+    const arr = data[key] || [];
+    const el = document.getElementById(tableId);
+    el.innerHTML = `<thead><tr>${cols.map(c => `<th>${c.label}</th>`).join('')}<th></th></tr></thead><tbody>` +
+      arr.map((row, idx) => `<tr>${cols.map(c => `<td><input type="${c.type||'text'}" ${c.step?'step="'+c.step+'"':''} value="${String(row[c.k] ?? '').replace(/"/g,'&quot;')}" oninput="data['${key}'][${idx}]['${c.k}'] = ${c.type==='number' ? 'parseFloat(this.value)||0' : 'this.value'}" /></td>`).join('')}<td><button type="button" class="btn btn-danger" onclick="delRow('${key}',${idx})">✕</button></td></tr>`).join('') +
+      `</tbody>`;
+  }
+
+  function renderAll() {
+    renderMeta();
+    renderEditableTable('mandiTable', 'mandiPrices', [
+      { k: 'name', label: 'Spice' }, { k: 'hub', label: 'Mandi / Hub' }, { k: 'date', label: 'Date' },
+      { k: 'inrKg', label: '₹/kg', type: 'number', step: '0.01' }, { k: 'unit', label: 'Reported Unit' }, { k: 'url', label: 'Source URL' }
+    ]);
+    renderEditableTable('seaTable', 'seaFreight', [
+      { k: 'dest', label: 'Destination' }, { k: 'transit', label: 'Transit' }, { k: 'lcl', label: 'LCL/CBM' },
+      { k: 'f20', label: 'FCL 20ft' }, { k: 'f40', label: 'FCL 40ft' }, { k: 'basis', label: 'Basis' }
+    ]);
+    renderEditableTable('airTable', 'airFreight', [
+      { k: 'dest', label: 'Destination' }, { k: 'transit', label: 'Transit' }, { k: 'rate', label: 'Rate / kg' }
+    ]);
+    renderEditableTable('blendTable', 'blendedPrices', [
+      { k: 'name', label: 'Blend Name' }, { k: 'hsn', label: 'HSN' }, { k: 'form', label: 'Pack/Form' },
+      { k: 'minInr', label: 'Min ₹/kg', type: 'number' }, { k: 'maxInr', label: 'Max ₹/kg', type: 'number' }, { k: 'note', label: 'Note' }
+    ]);
+    renderEditableTable('fobTable', 'fobPrices', [
+      { k: 'name', label: 'Spice' }, { k: 'hsn', label: 'HSN' }, { k: 'minUsd', label: 'Min $/MT', type: 'number' },
+      { k: 'maxUsd', label: 'Max $/MT', type: 'number' }, { k: 'fcl', label: '20ft Load' }, { k: 'status', label: 'Status' }
+    ]);
+  }
+
+  window.addRow = (key, template) => { data[key].unshift(template); renderAll(); setStatus('Added row. Click "Download data.json" when done.'); };
+  window.delRow = (key, idx) => { data[key].splice(idx, 1); renderAll(); };
+
+  ['mDate','mFx','mFxSrc','mTotUsd','mTotInr','mCurryMt'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      data.meta.lastVerified = document.getElementById('mDate').value;
+      data.meta.fxUsdInr = parseFloat(document.getElementById('mFx').value) || data.meta.fxUsdInr;
+      data.meta.fxSource = document.getElementById('mFxSrc').value;
+      data.meta.totalExportUsdB = parseFloat(document.getElementById('mTotUsd').value) || data.meta.totalExportUsdB;
+      data.meta.totalExportInrCr = parseFloat(document.getElementById('mTotInr').value) || data.meta.totalExportInrCr;
+      data.meta.curryPowderMt = parseFloat(document.getElementById('mCurryMt').value) || data.meta.curryPowderMt;
+    });
+  });
+
+  document.getElementById('fileInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    try { data = JSON.parse(await file.text()); renderAll(); setStatus('Loaded ' + file.name); }
+    catch (err) { alert('Invalid JSON file: ' + err.message); }
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.json';
+    a.click();
+    setStatus('Downloaded data.json — upload it to replace data.json on GitHub / Cloudflare / Netlify.');
+  });
+
+  (async () => {
+    try {
+      const r = await fetch('./data.json', { cache: 'no-store' });
+      if (r.ok) { data = await r.json(); setStatus('Loaded live ./data.json successfully.'); }
+      else setStatus('Could not auto-load ./data.json — click "Load JSON" to open your file.');
+    } catch (e) { setStatus('Tip: Click "Load JSON" above to open your data.json file.'); }
+    renderAll();
+  })();
+</script>
+</body>
+</html>

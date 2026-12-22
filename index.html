@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Masala &amp; Spice Export Hub | भारत मसाला एक्सपोर्ट पोर्टल</title>
+  <meta name="description" content="Verified India spice and masala export portal in English and Hindi: FY 2025-26 Spices Board data, FOB & blended masala price lists, NCDEX live mandi rates, GST/RoDTEP, freight, import duties, costing calculator and 45 official portals." />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f1eee8;
+      --border: #e2ddd3;
+      --text: #1c1917;
+      --muted: #625b52;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-fg: #ffffff;
+      --link: #0f5f8c;
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --warning: #b45309;
+      --warning-bg: rgba(180, 83, 9, 0.12);
+      --error: #b91c1c;
+      --error-bg: rgba(185, 28, 28, 0.12);
+      --c1: #c2410c; --c2: #0f766e; --c3: #b45309; --c4: #1d4ed8; --c5: #4338ca; --c6: #65a30d;
+      --shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+    }
+    [data-theme="dark"] {
+      --bg: #12110f;
+      --surface: #1b1916;
+      --surface-alt: #24211d;
+      --border: #332e28;
+      --text: #f3efe8;
+      --muted: #a69d91;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-fg: #12110f;
+      --link: #60a5fa;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --error: #f87171;
+      --error-bg: rgba(248, 113, 113, 0.14);
+      --c1: #fb923c; --c2: #2dd4bf; --c3: #fbbf24; --c4: #60a5fa; --c5: #818cf8; --c6: #a3e635;
+      --shadow: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 0 8px;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; }
+    .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .search-input {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; min-width: 165px; width: 210px;
+    }
+    .search-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+    .seg-group {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 2px; font-size: 12px;
+    }
+    .seg-group button, .icon-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .seg-group button.active { background: var(--accent); color: var(--accent-fg); }
+    .icon-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 9px; border-radius: 8px;
+    }
+    nav {
+      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      flex-shrink: 0; white-space: nowrap; font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; transition: border-color 0.15s;
+    }
+    .nav-pill:hover { border-color: var(--accent); text-decoration: none; }
+    .nav-pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    /* Sections & Layout */
+    main { padding: 24px 0 40px; display: flex; flex-direction: column; gap: 36px; }
+    section { scroll-margin-top: 122px; display: flex; flex-direction: column; gap: 14px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .sec-head h2 { margin: 0; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; }
+    .sec-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .split-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 14px; }
+    .split-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 14px; }
+    .split-8-4 { display: grid; grid-template-columns: 8fr 4fr; gap: 14px; }
+    .sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
+
+    @media (max-width: 980px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-5-7, .split-7-5, .split-8-4 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .search-input { width: 100%; flex: 1; }
+    }
+
+    /* Cards & Badges */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-tight { padding: 0; overflow: hidden; }
+    .card-alt { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .badge-ok { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+    .badge-err { background: var(--error-bg); color: var(--error); }
+    .badge-muted { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+
+    .btn-primary, .btn-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); border: 1px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); text-decoration: none; }
+
+    .tab-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .tab-btn {
+      flex-shrink: 0; white-space: nowrap; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th {
+      background: var(--surface-alt); color: var(--muted); font-weight: 600;
+      padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 8px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface-alt); }
+    .num { text-align: right; white-space: nowrap; }
+    .nowrap { white-space: nowrap; }
+    .card-foot {
+      padding: 9px 12px; font-size: 12px; color: var(--muted);
+      background: var(--surface-alt); border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    .card-head {
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+
+    /* Bars */
+    .bar-row { margin-bottom: 9px; }
+    .bar-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 3px; }
+    .bar-track { height: 9px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    label.field span { color: var(--muted); font-weight: 600; }
+    label.field input, label.field select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 12px;
+    }
+    .calc-line {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+
+    /* Directory cards */
+    .site-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 8px; color: var(--text); text-decoration: none; transition: border-color 0.15s;
+    }
+    .site-card:hover { border-color: var(--accent); text-decoration: none; }
+    .site-card-title { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; gap: 6px; }
+    .site-card p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .site-host { font-size: 12px; color: var(--link); border-top: 1px solid var(--border); padding-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Fx strip */
+    .fx-pills { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+    .fx-pill {
+      padding: 3px 8px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); background: var(--surface-alt);
+      padding: 18px 0; font-size: 12px; color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+    .text-ok { color: var(--success); }
+    .text-err { color: var(--error); }
+    .text-warn { color: var(--warning); }
+    .fw-bold { font-weight: 700; }
+
+    @media print {
+      header, .no-print, footer { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-row">
+          <h1 id="siteTitle">India Masala &amp; Spice Export Hub</h1>
+          <span id="verifiedBadgeTop" class="badge badge-ok">✓ Verified</span>
+        </div>
+        <p id="siteSubtitle" class="subtitle"></p>
+      </div>
+      <div class="controls">
+        <input id="globalSearch" type="search" class="search-input" />
+        <div class="seg-group" role="group" aria-label="Language">
+          <button type="button" id="langEN">EN</button>
+          <button type="button" id="langHI">हिन्दी</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Currency">
+          <button type="button" id="currINR">₹ INR</button>
+          <button type="button" id="currUSD">$ USD</button>
+        </div>
+        <button type="button" id="themeBtn" class="icon-btn" title="Toggle light/dark theme">◐</button>
+      </div>
+    </div>
+    <nav id="topNav" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <div id="searchBanner" class="card-alt hidden" style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;">
+    <span id="searchSummary"></span>
+    <button type="button" id="clearSearch" class="btn-outline"></button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div id="kpiGrid" class="grid-4"></div>
+    <div class="card-alt" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;">
+      <div id="fxLiveStrip" class="fx-pills"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="#websites" id="ovPortalsBtn" class="btn-primary"></a>
+        <a href="admin.html" id="ovAdminBtn" class="btn-outline"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY VS FIXED -->
+  <section id="freshness">
+    <div class="sec-head">
+      <div><h2 id="freshHeading"></h2><p id="freshSub"></p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span id="bDaily" class="badge badge-err"></span>
+        <span id="bPeriodic" class="badge badge-warn"></span>
+        <span id="bFixed" class="badge badge-ok"></span>
+      </div>
+    </div>
+    <div id="freshnessGrid" class="grid-4"></div>
+  </section>
+
+  <!-- EXPORT DATA -->
+  <section id="export-data">
+    <div class="sec-head">
+      <div><h2 id="exportHeading"></h2><p id="exportSub"></p></div>
+      <div class="tab-row">
+        <button type="button" class="tab-btn" data-export-tab="spices" aria-selected="true" id="tabSpices"></button>
+        <button type="button" class="tab-btn" data-export-tab="curry" aria-selected="false" id="tabCurry"></button>
+        <button type="button" class="tab-btn" data-export-tab="destinations" aria-selected="false" id="tabDest"></button>
+      </div>
+    </div>
+
+    <div id="exportPanel-spices" class="split-5-7">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <strong id="spicesChartTitle"></strong>
+          <span style="font-size:12px;color:var(--muted);">FY 2025–26</span>
+        </div>
+        <div id="topSpicesChart"></div>
+      </div>
+      <div class="card card-tight">
+        <div class="table-wrap"><table><thead id="topSpicesHead"></thead><tbody id="topSpicesBody"></tbody></table></div>
+        <div id="topSpicesFoot" class="card-foot"></div>
+      </div>
+    </div>
+
+    <div id="exportPanel-curry" class="split-7-5 hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <div><strong id="curryChartTitle"></strong><div id="curryChartSub" style="font-size:12px;color:var(--muted);"></div></div>
+          <span class="badge badge-muted">US$ Million</span>
+        </div>
+        <div id="curryChart"></div>
+        <div id="curryNote" class="card-alt" style="margin-top:10px;font-size:12px;color:var(--muted);"></div>
+      </div>
+      <div class="card card-tight">
+        <div class="table-wrap"><table><thead id="curryHead"></thead><tbody id="curryBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="exportPanel-destinations" class="split-7-5 hidden">
+      <div class="card">
+        <strong id="destChartTitle" style="display:block;margin-bottom:10px;"></strong>
+        <div id="destChart"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+        <strong id="destProfileTitle"></strong>
+        <div id="destProfileList" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices">
+    <div class="sec-head">
+      <div><h2 id="priceHeading"></h2><p id="priceSub"></p></div>
+      <div class="tab-row">
+        <button type="button" class="tab-btn" data-price-tab="fob" aria-selected="true" id="tabFob"></button>
+        <button type="button" class="tab-btn" data-price-tab="blends" aria-selected="false" id="tabBlends"></button>
+        <button type="button" class="tab-btn" data-price-tab="mandi" aria-selected="false" id="tabMandi"></button>
+      </div>
+    </div>
+    <div id="priceAlert" class="card-alt" style="font-size:12px;display:flex;gap:8px;align-items:flex-start;"></div>
+
+    <div id="pricePanel-fob" class="card card-tight">
+      <div class="table-wrap"><table><thead id="fobHead"></thead><tbody id="fobPriceBody"></tbody></table></div>
+      <div id="fobFoot" class="card-foot"></div>
+    </div>
+    <div id="pricePanel-blends" class="card card-tight hidden">
+      <div class="table-wrap"><table><thead id="blendsHead"></thead><tbody id="blendsPriceBody"></tbody></table></div>
+      <div id="blendsFoot" class="card-foot"></div>
+    </div>
+    <div id="pricePanel-mandi" class="card card-tight hidden">
+      <div class="table-wrap"><table><thead id="mandiHead"></thead><tbody id="mandiPriceBody"></tbody></table></div>
+      <div id="mandiFoot" class="card-foot"></div>
+    </div>
+  </section>
+
+  <!-- RATES & FEES -->
+  <section id="rates">
+    <div class="sec-head"><div><h2 id="ratesHeading"></h2><p id="ratesSub"></p></div></div>
+    <div id="taxCardsGrid" class="grid-4"></div>
+    <div class="card card-tight">
+      <div class="table-wrap"><table><thead id="feesHead"></thead><tbody id="feesBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- EXPORT STEPS -->
+  <section id="checklist">
+    <div class="sec-head"><div><h2 id="checklistHeading"></h2><p id="checklistSub"></p></div></div>
+    <div id="stepsGrid" class="grid-4"></div>
+  </section>
+
+  <!-- FREIGHT -->
+  <section id="freight">
+    <div class="sec-head"><div><h2 id="freightHeading"></h2><p id="freightSub"></p></div></div>
+    <div class="split-8-4">
+      <div class="card card-tight">
+        <div class="card-head">
+          <h3 id="seaTitle"></h3>
+          <div style="display:flex;gap:10px;font-size:12px;">
+            <a href="https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry" target="_blank" rel="noopener noreferrer">Drewry WCI ↗</a>
+            <a href="https://www.freightos.com/freight-resources/container-shipping-cost-calculator-free-tool/" target="_blank" rel="noopener noreferrer">Freightos ↗</a>
+            <a href="https://www.onslog.com/resources/sea-freight-cost-india-to-uae-usa-uk" target="_blank" rel="noopener noreferrer">ONS ↗</a>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead id="seaHead"></thead><tbody id="seaFreightBody"></tbody></table></div>
+      </div>
+      <div class="card card-tight" style="display:flex;flex-direction:column;">
+        <div class="card-head">
+          <h3 id="airTitle"></h3>
+          <a href="https://www.interworldcargo.com/blogs/air-freight-cost-per-kg-from-india" target="_blank" rel="noopener noreferrer" style="font-size:12px;">IWCC ↗</a>
+        </div>
+        <div class="table-wrap" style="flex:1;"><table><thead id="airHead"></thead><tbody id="airFreightBody"></tbody></table></div>
+        <div id="airFoot" class="card-foot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPORT DUTIES -->
+  <section id="duties">
+    <div class="sec-head"><div><h2 id="dutiesHeading"></h2><p id="dutiesSub"></p></div></div>
+    <div id="etoWarning" class="card" style="border-color:var(--error);display:flex;gap:10px;align-items:flex-start;font-size:12px;"></div>
+    <div id="dutiesGrid" class="grid-2"></div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator">
+    <div class="sec-head">
+      <div><h2 id="calcHeading"></h2><p id="calcSub"></p></div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btnCsv" class="btn-outline"></button>
+        <button type="button" id="btnPrint" class="btn-primary" onclick="window.print()"></button>
+      </div>
+    </div>
+    <div class="split-7-5">
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-grid">
+          <label class="field"><span id="lblPreset"></span><select id="calcPreset">
+            <option value="curry">Curry Powder (0910 91 00)</option>
+            <option value="garam">Garam Masala (2103 90 40)</option>
+            <option value="biryani">Biryani Masala (2103 90 40)</option>
+            <option value="turmeric">Turmeric Powder (0910 30 30)</option>
+            <option value="chilli">Red Chilli Powder (0904 22 11)</option>
+            <option value="cumin">Cumin Powder (0909 32 00)</option>
+            <option value="pepper">Black Pepper Whole (0904 11)</option>
+          </select></label>
+          <label class="field"><span id="lblDest"></span><select id="calcDest">
+            <option value="uae-sea">UAE — Sea 20ft FCL (₹1.6L)</option>
+            <option value="uk-sea">UK — Sea 20ft FCL (₹1.1L)</option>
+            <option value="eu-sea">EU Antwerp — Sea 20ft ($4,650)</option>
+            <option value="usa-sea">USA — Sea 20ft FCL (₹1.4L)</option>
+            <option value="uae-air">UAE — Air Cargo (₹260/kg)</option>
+            <option value="uk-air">UK — Air Cargo (₹450/kg)</option>
+            <option value="usa-air">USA — Air Cargo (₹550/kg)</option>
+            <option value="aus-air">Australia — Air Cargo (₹650/kg)</option>
+          </select></label>
+          <label class="field"><span id="lblBase"></span><input id="calcBase" type="number" step="5" value="250" class="tabular" /></label>
+          <label class="field"><span id="lblPack"></span><input id="calcPack" type="number" step="2" value="35" class="tabular" /></label>
+          <label class="field"><span id="lblWeight"></span><input id="calcWeight" type="number" step="100" value="15000" class="tabular" /></label>
+          <label class="field"><span id="lblFx"></span><input id="calcFx" type="number" step="0.1" value="92.78" class="tabular" /></label>
+          <label class="field"><span id="lblLab"></span><input id="calcLab" type="number" step="500" value="19000" class="tabular" /></label>
+          <label class="field"><span id="lblPort"></span><input id="calcPort" type="number" step="1000" value="32000" class="tabular" /></label>
+          <label class="field"><span id="lblFreight"></span><input id="calcFreight" type="number" step="1000" value="160000" class="tabular" /></label>
+          <label class="field"><span id="lblRodtep"></span><input id="calcRodtep" type="number" step="0.1" value="1.0" class="tabular" /></label>
+        </div>
+        <label class="field">
+          <div style="display:flex;justify-content:space-between;"><span id="lblMargin"></span><strong class="tabular"><span id="marginVal">18</span>%</strong></div>
+          <input id="calcMargin" type="range" min="0" max="60" value="18" style="width:100%;accent-color:var(--accent);" />
+        </label>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+        <div>
+          <strong id="calcOutTitle" style="display:block;margin-bottom:8px;"></strong>
+          <div class="calc-line"><span id="outLblExf" style="color:var(--muted);"></span><span id="outExf" class="tabular"></span></div>
+          <div class="calc-line"><span id="outLblLocal" style="color:var(--muted);"></span><span id="outLocal" class="tabular"></span></div>
+          <div class="calc-line fw-bold"><span id="outLblFob"></span><span id="outFob" class="tabular"></span></div>
+          <div class="calc-line"><span id="outLblFreight" style="color:var(--muted);"></span><span id="outFreightKg" class="tabular"></span></div>
+          <div class="calc-line"><span id="outLblRodtep" style="color:var(--muted);"></span><span id="outRodtep" class="tabular text-ok"></span></div>
+          <div class="calc-line fw-bold"><span id="outLblCif"></span><span id="outCif" class="tabular"></span></div>
+        </div>
+        <div class="card-alt">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span id="outLblQuote" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
+            <strong id="outQuoteUsd" class="tabular" style="font-size:1.35rem;color:var(--accent);"></strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;">
+            <span id="outLblQuoteAlt"></span><span id="outQuoteAlt" class="tabular"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+            <span id="outLblProfit" style="color:var(--muted);"></span><strong id="outProfit" class="tabular text-ok"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEBSITES DIRECTORY -->
+  <section id="websites">
+    <div class="sec-head">
+      <div><h2 id="webHeading"></h2><p id="webSub"></p></div>
+      <div id="siteCatFilters" class="tab-row"></div>
+    </div>
+    <div id="websitesContainer" style="display:flex;flex-direction:column;gap:22px;"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div id="footerText"></div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a href="admin.html" id="footerAdmin">Admin Data Editor</a>
+      <span id="footerFx" class="tabular"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Theme setup
+  const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+
+  // Fallback seed (replaced automatically by ./data.json on hosted sites)
+  let DB = {
+    meta: {
+      lastVerified: '2026-12-22', fxUsdInr: 92.78, fxSource: 'Snapshot',
+      fxOther: { EUR: 0.93, GBP: 0.78, AED: 3.67, AUD: 1.54, CAD: 1.44 },
+      totalExportUsdB: 4.43, totalExportInrCr: 39140.11, totalExportVolLakhMt: 17.34,
+      prevYearVolLakhMt: 17.99, curryPowderMt: 104765, curryPowderInrCr: 2296.1, curryPowderUsdM: 259.98
+    },
+    mandiPrices: [], seaFreight: [], airFreight: [], fobPrices: [], blendedPrices: [],
+    topSpices: [], curryTrend: [], destinations: []
+  };
+
+  let lang = localStorage.getItem('lang') || 'en';
+  let displayCurrency = 'USD';
+  let searchQuery = '';
+  let activeSiteCat = 'All';
+  let lastCalcData = {};
+
+  const tx = (o) => (o && typeof o === 'object' ? (o[lang] || o.en) : o);
+  const getFx = () => { const v = parseFloat(document.getElementById('calcFx').value); return v > 0 ? v : (DB.meta.fxUsdInr || 92.78); };
+  const fmtNum = (n) => Math.round(n).toLocaleString('en-IN');
+  const fmtUsd = (n, dec = 2) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const fmtInr = (n, dec = 0) => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const seriesColors = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
+
+  const i18n = {
+    en: {
+      title: 'India Masala & Spice Export Hub',
+      verified: (d) => `✓ Verified · ${d}`,
+      subtitle: '100% Free Public Portal (EN / हिन्दी) · Live FX, mandi rates, export data, compliance & official portals',
+      searchPh: 'Search spice, country, portal…', clear: 'Clear filter',
+      filtering: (q) => `Filtering for <strong>"${q}"</strong>`,
+      nav: [['#overview','Overview'],['#freshness','Daily vs Fixed'],['#export-data','Export Data'],['#prices','Price Lists'],['#rates','Rates & Fees'],['#checklist','Export Steps'],['#freight','Freight'],['#duties','Import Duties'],['#calculator','Costing Calc'],['#websites','Websites']],
+      ovPortals: 'All 45 Portals →', ovAdmin: 'Update data.json',
+      freshHeading: '1. Data Freshness — Daily Updates vs Fixed Rules',
+      freshSub: 'What changes daily and what stays fixed for months/years',
+      bDaily: '● Daily / Live', bPeriodic: '● Weekly / Monthly / Annual', bFixed: '● Mostly Fixed',
+      exportHeading: '2. India Spice & Masala Export Data (FY 2025–26)',
+      exportSub: 'Official DGCI&S / Spices Board India figures · <a href="https://www.indianspices.com/export/major-itemwise-export.html" target="_blank" rel="noopener noreferrer">indianspices.com/export ↗</a>',
+      tabSpices: 'Top 10 Spices', tabCurry: 'Curry Powder 5-Yr', tabDest: 'Top 15 Countries',
+      spicesChartTitle: 'Export Value (₹ Crore)',
+      topSpicesCols: ['#','Item','Volume (MT)','Value (₹ Cr)','Share','Avg/kg*','YoY','Top Buyers'],
+      topSpicesFoot: '*Avg/kg = FY 2025–26 value ÷ volume (mixed grades). Source: <a href="https://www.indianspices.com/export/major-itemwise-export.html" target="_blank" rel="noopener noreferrer">Spices Board India ↗</a>',
+      curryChartTitle: 'Curry Powder & Paste Exports (5-Year Trend)',
+      curryChartSub: 'Official proxy for blended masalas & spice mixes',
+      curryCols: ['Year','Volume (MT)','Value ($M)','Avg $/MT'],
+      curryNote: '<strong>Early FY27 (Apr–Jul 2026):</strong> 29,733 MT (-25% YoY) worth $86.32M (-1% YoY); avg value rebounded to ~$2,903/MT. <a href="https://indiaspicesmarket.com/intelligence/curry-powder-mixes-exports" target="_blank" rel="noopener noreferrer">India Spices Market ↗</a>',
+      destChartTitle: 'Top 15 Destinations (% of Value, FY 2025–26)',
+      destProfileTitle: 'Market Demand Profile',
+      priceHeading: '3. Price Lists — Whole, Ground, Blended & Live Mandi',
+      priceSub: (fx) => `Toggle ₹ INR / $ USD above (FX: ₹${fx}/USD) · Confirm live quotes before booking`,
+      tabFob: 'Whole & Ground FOB', tabBlends: 'Blended Masalas (Bulk)', tabMandi: 'Live Mandi Spot',
+      priceAlert: '<strong class="text-warn">⚠ Alert:</strong> <span>Late-2026 raw spot rallied for Turmeric (~€2.50/kg FOB), Black Pepper (Kochi ₹766/kg) &amp; Small Cardamom (₹2,662/kg). Cross-check Live Mandi tab before quoting.</span>',
+      fobCols: ['Spice / Variety','HSN','Form','FOB / kg','FOB / MT','20ft Load','RoDTEP','Status'],
+      fobFoot: '<span>Indicative FOB India ports. Add steam sterilisation &amp; lab tests for EU/UK/US.</span><a href="https://www.drabaventures.com/blog/indian-spices-export-price-list-2026" target="_blank" rel="noopener noreferrer">Draba Ventures ↗</a>',
+      blendsCols: ['Masala Blend','HSN','Pack / Grade','Bulk / kg','Bulk / MT','Market Notes'],
+      blendsFoot: '<span>Indicative unbranded bulk (25 kg bags). Retail 50–100g packs cost more.</span><span><a href="https://dir.indiamart.com/impcat/garam-masala.html" target="_blank" rel="noopener noreferrer">IndiaMART ↗</a> · <a href="https://www.exportersindia.com/indian-suppliers/cooking-spices.htm" target="_blank" rel="noopener noreferrer">ExportersIndia ↗</a></span>',
+      mandiCols: ['Commodity','Mandi / Auction','Date','Raw Spot / kg','Reported Unit','Source'],
+      mandiFoot: 'Raw mandi prices exclude cleaning, grinding loss, sterilisation, packaging, lab reports &amp; port costs.',
+      ratesHeading: '4. Indian Export Rates, Taxes, Incentives & Fees',
+      ratesSub: 'Statutory fees, GST rules, RoDTEP rebates & per-shipment compliance charges',
+      feesCols: ['Category','Item / License / Fee','Cost (INR)','Validity / Basis','Portal'],
+      checklistHeading: '5. Step-by-Step Export Process',
+      checklistSub: 'From registration to payment & RoDTEP claim',
+      freightHeading: '6. Freight Rates — Sea & Air (2026)',
+      freightSub: 'Indicative ex-JNPT / Mundra rates. Confirm weekly spot quotes with your forwarder.',
+      seaTitle: 'Ocean / Container Freight', seaCols: ['Destination','Transit','LCL / CBM','FCL 20ft','FCL 40ft','Basis'],
+      airTitle: 'Air Cargo / kg', airCols: ['Destination','Transit','Rate / kg'],
+      airFoot: 'Chargeable wt = max(actual kg, L×W×H cm ÷ 6000). Surcharges extra.',
+      dutiesHeading: '7. Foreign Import Duties & Food Safety (2026)',
+      dutiesSub: 'Verify exact 10-digit HS line with buyer\'s customs broker',
+      etoWarn: '<span class="badge badge-err">CRITICAL</span><span><strong>Never fumigate with Ethylene Oxide (EtO).</strong> Use <strong>steam sterilisation</strong>. EU limit: <strong>0.1 mg/kg</strong> (whole), <strong>0.02 mg/kg</strong> (blends). Test every lot for EtO, Salmonella, aflatoxin, Sudan dyes &amp; pesticides.</span>',
+      calcHeading: '8. Landed Costing Calculator (Ex-Factory → FOB → CIF)',
+      calcSub: 'Estimate per-kg/MT pricing & export CSV / print PDF quote',
+      btnCsv: 'Download CSV Quote', btnPrint: 'Print / PDF',
+      lblPreset: 'Product Preset', lblDest: 'Destination & Mode', lblBase: 'Ex-Factory (₹/kg)',
+      lblPack: 'Pack + Sterilisation (₹/kg)', lblWeight: 'Weight (kg)', lblFx: 'FX (₹ per 1 USD)',
+      lblLab: 'Lab + Docs (₹ total)', lblPort: 'Inland + Port + CHA (₹)', lblFreight: 'Total Freight (₹)',
+      lblRodtep: 'RoDTEP (%)', lblMargin: 'Target Margin on CIF',
+      calcOutTitle: 'Live Costing Breakdown',
+      outLblExf: 'Ex-Factory + Packing / kg', outLblLocal: 'Lab + Port + CHA / kg',
+      outLblFob: 'FOB Cost / kg', outLblFreight: 'Freight + Insurance (0.25%) / kg',
+      outLblRodtep: 'Less: RoDTEP / kg', outLblCif: 'Net CIF Cost / kg',
+      outLblQuote: 'Buyer Quote (CIF)', outLblQuoteAlt: '₹/kg · $/MT', outLblProfit: 'Est. Shipment Profit',
+      webHeading: '9. Respective Official Websites Directory (Category-Wise)',
+      webSub: '45 verified direct portals across 7 export categories',
+      allCats: 'All Categories',
+      footerText: '<strong>Disclaimer:</strong> Free reference compiled from Spices Board India, NCDEX, DGFT, Frankfurter FX, US FDA &amp; EU/UK/UAE official updates. Always confirm live quotes before contracts.',
+    },
+    hi: {
+      title: 'भारत मसाला और स्पाइस एक्सपोर्ट हब',
+      verified: (d) => `✓ सत्यापित · ${d}`,
+      subtitle: '100% फ्री पब्लिक पोर्टल (EN / हिन्दी) · लाइव FX, मंडी रेट, एक्सपोर्ट डेटा व सरकारी पोर्टल',
+      searchPh: 'मसाला, देश या वेबसाइट खोजें…', clear: 'फ़िल्टर हटाएँ',
+      filtering: (q) => `<strong>"${q}"</strong> के लिए परिणाम`,
+      nav: [['#overview','ओवरव्यू'],['#freshness','डेली vs फिक्स'],['#export-data','एक्सपोर्ट डेटा'],['#prices','प्राइस लिस्ट'],['#rates','रेट व फीस'],['#checklist','स्टेप्स'],['#freight','फ्रेट'],['#duties','इंपोर्ट ड्यूटी'],['#calculator','कैलकुलेटर'],['#websites','वेबसाइट्स']],
+      ovPortals: 'सभी 45 पोर्टल →', ovAdmin: 'data.json अपडेट करें',
+      freshHeading: '1. डेटा अपडेट गाइड — डेली बनाम फिक्स',
+      freshSub: 'जानें कौन-सा डेटा रोज़ बदलता है और कौन-सा स्थिर रहता है',
+      bDaily: '● डेली / लाइव', bPeriodic: '● साप्ताहिक / मासिक / वार्षिक', bFixed: '● ज़्यादातर फिक्स',
+      exportHeading: '2. भारत मसाला एक्सपोर्ट डेटा (FY 2025–26)',
+      exportSub: 'आधिकारिक स्पाइसेस बोर्ड इंडिया आँकड़े · <a href="https://www.indianspices.com/export/major-itemwise-export.html" target="_blank" rel="noopener noreferrer">indianspices.com/export ↗</a>',
+      tabSpices: 'टॉप 10 मसाले', tabCurry: 'करी पाउडर 5-साल', tabDest: 'टॉप 15 देश',
+      spicesChartTitle: 'एक्सपोर्ट मूल्य (₹ करोड़)',
+      topSpicesCols: ['#','मसाला','मात्रा (MT)','मूल्य (₹ Cr)','हिस्सा','औसत/kg*','YoY','प्रमुख देश'],
+      topSpicesFoot: '*औसत/kg = कुल मूल्य ÷ मात्रा। स्रोत: <a href="https://www.indianspices.com/export/major-itemwise-export.html" target="_blank" rel="noopener noreferrer">स्पाइसेस बोर्ड इंडिया ↗</a>',
+      curryChartTitle: 'करी पाउडर व पेस्ट (5 साल का ट्रेंड)',
+      curryChartSub: 'ब्लेंडेड मसाला एक्सपोर्ट का आधिकारिक आँकड़ा',
+      curryCols: ['वर्ष','मात्रा (MT)','मूल्य ($M)','औसत $/MT'],
+      curryNote: '<strong>FY27 शुरुआत (अप्रैल–जुलाई 2026):</strong> 29,733 MT (-25% YoY), मूल्य $86.32M (-1% YoY); औसत रेट ~$2,903/MT। <a href="https://indiaspicesmarket.com/intelligence/curry-powder-mixes-exports" target="_blank" rel="noopener noreferrer">India Spices Market ↗</a>',
+      destChartTitle: 'टॉप 15 खरीदार देश (% हिस्सेदारी)',
+      destProfileTitle: 'कौन-सा देश क्या खरीदता है?',
+      priceHeading: '3. प्राइस लिस्ट — साबुत, पिसा, ब्लेंडेड व लाइव मंडी',
+      priceSub: (fx) => `ऊपर ₹ INR / $ USD बदलें (FX: ₹${fx}/USD) · सौदे से पहले लाइव भाव जाँचें`,
+      tabFob: 'साबुत व पिसा FOB', tabBlends: 'ब्लेंडेड मसाले (बल्क)', tabMandi: 'लाइव मंडी भाव',
+      priceAlert: '<strong class="text-warn">⚠ अलर्ट:</strong> <span>दिसं 2026 में हल्दी (~€2.50/kg FOB), काली मिर्च (कोच्चि ₹766/kg) और छोटी इलायची (₹2,662/kg) तेज़ हैं। कोटेशन से पहले मंडी टैब देखें।</span>',
+      fobCols: ['मसाला / किस्म','HSN','रूप','FOB / kg','FOB / MT','20ft लोड','RoDTEP','स्थिति'],
+      fobFoot: '<span>अनुमानित FOB भारत पोर्ट दरें। EU/UK/US के लिए स्टीम स्टरलाइजेशन व लैब खर्च अलग।</span><a href="https://www.drabaventures.com/blog/indian-spices-export-price-list-2026" target="_blank" rel="noopener noreferrer">Draba Ventures ↗</a>',
+      blendsCols: ['मसाला ब्लेंड','HSN','पैकिंग / ग्रेड','बल्क / kg','बल्क / MT','नोट'],
+      blendsFoot: '<span>अनुमानित बल्क थोक भाव (25 kg बैग)। रिटेल पैकिंग खर्च अतिरिक्त।</span><span><a href="https://dir.indiamart.com/impcat/garam-masala.html" target="_blank" rel="noopener noreferrer">IndiaMART ↗</a> · <a href="https://www.exportersindia.com/indian-suppliers/cooking-spices.htm" target="_blank" rel="noopener noreferrer">ExportersIndia ↗</a></span>',
+      mandiCols: ['फसल','मंडी / नीलामी','तारीख','कच्चा स्पॉट / kg','मूल भाव','स्रोत'],
+      mandiFoot: 'मंडी भाव कच्चे माल के हैं; इनमें सफाई, पिसाई, पैकिंग, लैब व पोर्ट खर्च शामिल नहीं।',
+      ratesHeading: '4. भारतीय एक्सपोर्ट रेट्स, टैक्स, छूट व फीस',
+      ratesSub: 'सरकारी फीस, GST, RoDTEP और शिपमेंट खर्च',
+      feesCols: ['श्रेणी','लाइसेंस / शुल्क','लागत (INR)','वैधता / आधार','पोर्टल'],
+      checklistHeading: '5. स्टेप-बाय-स्टेप एक्सपोर्ट प्रक्रिया',
+      checklistSub: 'रजिस्ट्रेशन से पेमेंट और RoDTEP क्लेम तक',
+      freightHeading: '6. फ्रेट (भाड़ा) दरें — समुद्री व एयर (2026)',
+      freightSub: 'न्हावा शेवा (JNPT) / मुंद्रा से अनुमानित दरें। साप्ताहिक कोटेशन लें।',
+      seaTitle: 'समुद्री / कंटेनर भाड़ा', seaCols: ['देश','समय','LCL / CBM','FCL 20ft','FCL 40ft','आधार'],
+      airTitle: 'एयर कार्गो / kg', airCols: ['देश','समय','दर / kg'],
+      airFoot: 'चार्जेबल वेट = अधिकतम(असली kg, L×W×H cm ÷ 6000)। सरचार्ज अलग।',
+      dutiesHeading: '7. विदेशी इंपोर्ट ड्यूटी व फूड सेफ्टी (2026)',
+      dutiesSub: 'सौदे से पहले कस्टम ब्रोकर से 10-अंक HS कोड की पुष्टि करें',
+      etoWarn: '<span class="badge badge-err">चेतावनी</span><span><strong>Ethylene Oxide (EtO) फ्यूमिगेशन कभी न करें।</strong> <strong>स्टीम स्टरलाइजेशन</strong> अपनाएँ। EU सीमा: <strong>0.1 mg/kg</strong> (साबुत), <strong>0.02 mg/kg</strong> (ब्लेंड)। हर लॉट की लैब जाँच कराएँ।</span>',
+      calcHeading: '8. कॉस्टिंग कैलकुलेटर (एक्स-फैक्ट्री → FOB → CIF)',
+      calcSub: 'प्रति kg / MT भाव निकालें और CSV / PDF कोटेशन सेव करें',
+      btnCsv: 'CSV डाउनलोड', btnPrint: 'प्रिंट / PDF',
+      lblPreset: 'मसाला चुनें', lblDest: 'देश और मोड', lblBase: 'एक्स-फैक्ट्री (₹/kg)',
+      lblPack: 'पैकिंग + स्टरलाइजेशन (₹/kg)', lblWeight: 'वज़न (kg)', lblFx: 'FX (₹ प्रति 1 USD)',
+      lblLab: 'लैब + डॉक्यूमेंट (कुल ₹)', lblPort: 'ट्रांसपोर्ट + पोर्ट + CHA (₹)', lblFreight: 'कुल भाड़ा (₹)',
+      lblRodtep: 'RoDTEP (%)', lblMargin: 'CIF पर लक्ष्य मार्जिन',
+      calcOutTitle: 'लाइव लागत विवरण',
+      outLblExf: 'एक्स-फैक्ट्री + पैकिंग / kg', outLblLocal: 'लैब + पोर्ट + CHA / kg',
+      outLblFob: 'FOB लागत / kg', outLblFreight: 'फ्रेट + बीमा (0.25%) / kg',
+      outLblRodtep: 'घटाएँ: RoDTEP / kg', outLblCif: 'नेट CIF लागत / kg',
+      outLblQuote: 'ग्राहक भाव (CIF)', outLblQuoteAlt: '₹/kg · $/MT', outLblProfit: 'अनुमानित कुल लाभ',
+      webHeading: '9. आधिकारिक वेबसाइट्स और पोर्टल डायरेक्टरी',
+      webSub: '7 श्रेणियों में 45 सत्यापित डायरेक्ट लिंक',
+      allCats: 'सभी श्रेणियाँ',
+      footerText: '<strong>अस्वीकरण:</strong> यह फ्री रेफरेंस स्पाइसेस बोर्ड, NCDEX, DGFT, Frankfurter FX, US FDA व EU/UK/UAE स्रोतों से बना है। अंतिम सौदे से पहले लाइव भाव जाँचें।',
+    }
+  };
+
+  const freshnessItems = [
+    { freq: 'err', badge: { en: 'DAILY', hi: 'डेली' }, title: { en: 'USD/INR & FX Rates', hi: 'USD/INR व FX दरें' }, desc: { en: 'Auto-synced free from Frankfurter API daily.', hi: 'Frankfurter API से रोज़ फ्री ऑटो-सिंक।' }, url: 'https://frankfurter.dev/' },
+    { freq: 'err', badge: { en: 'DAILY', hi: 'डेली' }, title: { en: 'Mandi & Auction Rates', hi: 'मंडी व नीलामी भाव' }, desc: { en: 'NCDEX spot & Cardamom e-Auction (update in data.json).', hi: 'NCDEX स्पॉट व इलायची नीलामी (data.json से अपडेट)।' }, url: 'https://www.ncdex.com/markets/livespot' },
+    { freq: 'warn', badge: { en: 'WEEKLY', hi: 'साप्ताहिक' }, title: { en: 'Sea & Air Freight', hi: 'समुद्री व एयर भाड़ा' }, desc: { en: 'Container spot rates, Drewry WCI & surcharges.', hi: 'कंटेनर स्पॉट दरें व फ्यूल सरचार्ज।' }, url: 'https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry' },
+    { freq: 'warn', badge: { en: 'MONTHLY', hi: 'मासिक' }, title: { en: 'FOB & Blend Bulk Prices', hi: 'FOB व ब्लेंड भाव' }, desc: { en: 'Monthly spice powder & curry export averages.', hi: 'मासिक एक्सपोर्ट व बल्क मसाला औसत भाव।' }, url: 'https://www.indianspices.com/marketing/price/domestic/current-market-price.html' },
+    { freq: 'warn', badge: { en: 'QUARTERLY', hi: 'तिमाही' }, title: { en: 'RoDTEP & Border Rules', hi: 'RoDTEP व विदेशी नियम' }, desc: { en: 'DGFT extensions, EU check %, US/UK duty changes.', hi: 'DGFT अधिसूचना व EU/US/UK बॉर्डर नियम।' }, url: 'https://www.dgft.gov.in/CP/?opt=rodtep' },
+    { freq: 'warn', badge: { en: 'YEARLY', hi: 'वार्षिक' }, title: { en: 'FY Export Stats & FSSAI', hi: 'सालाना डेटा व FSSAI' }, desc: { en: 'Annual Spices Board stats & ₹7,500 FSSAI fee.', hi: 'सालाना स्पाइसेस बोर्ड आँकड़े व ₹7,500 फीस।' }, url: 'https://www.indianspices.com/export/major-itemwise-export.html' },
+    { freq: 'ok', badge: { en: 'FIXED', hi: 'फिक्स' }, title: { en: 'HSN Codes & GST', hi: 'HSN कोड व GST' }, desc: { en: '0904–0910 & 2103 · 0% export duty · 5% GST (0% LUT).', hi: '0904–0910 व 2103 · 0% ड्यूटी · 5% GST (LUT से 0%)।' }, url: 'https://indiantradeportal.in/vs.jsp?pid=2&productID=4544' },
+    { freq: 'ok', badge: { en: 'FIXED', hi: 'फिक्स' }, title: { en: 'Licences & Safety Rules', hi: 'लाइसेंस व सुरक्षा नियम' }, desc: { en: 'IEC, CRES, PQMS, e-CoO, FDA & EtO rules.', hi: 'IEC, CRES, PQMS, e-CoO, FDA व EtO नियम।' }, url: 'https://indianspices.org.in/CRES_new/e-r-o/exporters-registration/form/Registration.php' },
+  ];
+
+  const exportSteps = [
+    { n: '01', t: { en: 'Company, GST & LUT', hi: 'कंपनी, GST व LUT' }, d: { en: 'Register firm, GST + annual LUT (0% GST export), Current A/c & AD Code.', hi: 'फर्म, GST व सालाना LUT (0% टैक्स), करेंट A/c व AD कोड।' } },
+    { n: '02', t: { en: 'DGFT IEC (₹500)', hi: 'DGFT IEC (₹500)' }, d: { en: 'One-time 10-digit code at dgft.gov.in; free annual update.', hi: 'dgft.gov.in पर एक बार ₹500; सालाना अपडेट फ्री।' } },
+    { n: '03', t: { en: 'CRES + Central FSSAI', hi: 'CRES + FSSAI' }, d: { en: 'Spices Board CRES (₹11.8k–₹17.7k) & FSSAI Central (₹7,500/yr).', hi: 'CRES (₹11.8k–₹17.7k) और सेंट्रल FSSAI (₹7,500/साल)।' } },
+    { n: '04', t: { en: 'Pick SKU & 1 Market', hi: 'मसाला व देश चुनें' }, d: { en: 'Start with 1–2 blends (UAE easiest; USA/EU higher margins).', hi: '1–2 मसाले और 1 देश से शुरू करें (UAE सबसे आसान)।' } },
+    { n: '05', t: { en: 'Steam Sterilise & Lab', hi: 'स्टीम स्टरलाइजेशन व लैब' }, d: { en: 'Never use EtO! Test EtO, Salmonella, aflatoxin & pesticides.', hi: 'EtO न करें! QEL/NABL लैब से रिपोर्ट लें।' } },
+    { n: '06', t: { en: 'Export Pack & Labels', hi: 'पैकिंग व लेबल' }, d: { en: 'Moisture-barrier pack + US/Arabic/EU labels & batch lot no.', hi: 'नमी-रोधी पैक व देश अनुसार लेबल और बैच नंबर।' } },
+    { n: '07', t: { en: 'PQMS, e-CoO & Customs', hi: 'PQMS, e-CoO व कस्टम' }, d: { en: 'Phytosanitary, preferential CoO & ICEGATE shipping bill.', hi: 'फाइटॉसैनिटरी, CoO और ICEGATE शिपिंग बिल।' } },
+    { n: '08', t: { en: 'Payment, e-BRC, RoDTEP', hi: 'पेमेंट, e-BRC व RoDTEP' }, d: { en: 'Advance TT or LC, bank e-BRC & claim 0.6–1.0% RoDTEP.', hi: 'TT/LC पेमेंट, e-BRC व 0.6–1.0% RoDTEP क्लेम।' } },
+  ];
+
+  const taxCards = [
+    { lbl: { en: 'Export Duty', hi: 'एक्सपोर्ट ड्यूटी' }, val: '0% (Free)', cls: 'text-ok', sub: { en: 'Free under ITC-HS (0904–0910 & 2103).', hi: 'ITC-HS के तहत फ्री एक्सपोर्ट; CRES ज़रूरी।' } },
+    { lbl: { en: 'GST on Exports', hi: 'एक्सपोर्ट पर GST' }, val: '0% (LUT) / 5%', cls: '', sub: { en: 'Domestic 5%. Zero-rated export via LUT.', hi: 'घरेलू 5%; LUT से एक्सपोर्ट 0% GST।' } },
+    { lbl: { en: 'RoDTEP Rebate', hi: 'RoDTEP छूट' }, val: '0.6% – 1.0%', cls: '', sub: { en: 'Unchanged thru Dec 31, 2026 (Ch. 1–24 exempt).', hi: '31 दिसं 2026 तक लागू; कृषि पर कटौती नहीं।' }, url: 'https://www.dgft.gov.in/CP/?opt=rodtep' },
+    { lbl: { en: 'Duty Drawback (AIR)', hi: 'ड्यूटी ड्रॉबैक' }, val: '0.15% (2103)', cls: '', sub: { en: 'Check exact 8-digit HS line in CBIC schedule.', hi: 'CBIC शेड्यूल में सही HS कोड जाँचें।' } },
+  ];
+
+  const fees = [
+    { cat: 'Registration', item: 'DGFT IEC Code', cost: '₹500 (₹200 amend)', basis: { en: 'One-time; annual update free', hi: 'एक बार; सालाना अपडेट फ्री' }, url: 'https://www.dgft.gov.in/CP/', label: 'dgft.gov.in ↗' },
+    { cat: 'Registration', item: 'Spices Board CRES (= RCMC)', cost: '₹11,800 (Mcht) · ₹17,700 (Mfr)', basis: { en: 'Incl. 18% GST; 3-yr block', hi: '18% GST सहित; 3 साल वैधता' }, url: 'https://indianspices.org.in/CRES_new/e-r-o/exporters-registration/form/Registration.php', label: 'indianspices.org.in ↗' },
+    { cat: 'Registration', item: 'FSSAI Central License', cost: '₹7,500 / year', basis: { en: 'Mandatory annual fee (FoSCoS)', hi: 'अनिवार्य सालाना फीस (FoSCoS)' }, url: 'https://foscos.fssai.gov.in/fee/SL', label: 'foscos.fssai.gov.in ↗' },
+    { cat: 'Quality / Lab', item: 'Full Export Panel (NABL)', cost: '₹17,000 – ₹19,000 / sample', basis: { en: 'EtO, pesticides, aflatoxin, dyes', hi: 'EtO, पेस्टिसाइड, एफ्लाटॉक्सिन व डाई' }, url: 'https://aurigaresearch.com/testing/food-testing/spices/', label: 'Auriga Lab ↗' },
+    { cat: 'Quality / Lab', item: 'Standalone Tests (QEL)', cost: 'EtO ₹2.8–3k · Pest ₹2.5–5k', basis: { en: 'Subsidized for CRES holders', hi: 'CRES धारकों को सब्सिडी' }, url: 'https://www.indianspices.com/quality-evaluation-laboratory.html', label: 'Spices Board QEL ↗' },
+    { cat: 'Per Shipment', item: 'Phytosanitary (PQMS)', cost: 'Statutory fee', basis: { en: 'Mandatory plant health cert', hi: 'अनिवार्य प्लांट हेल्थ सर्टिफिकेट' }, url: 'https://pqms.cgg.gov.in/pqms-angular/', label: 'pqms.cgg.gov.in ↗' },
+    { cat: 'Per Shipment', item: 'Certificate of Origin (e-CoO)', cost: 'Agency / statutory fee', basis: { en: 'For CEPA / CETA / GSP', hi: 'CEPA / CETA / GSP हेतु ज़रूरी' }, url: 'https://coo.dgft.gov.in/', label: 'coo.dgft.gov.in ↗' },
+    { cat: 'Port / Local', item: 'JNPT THC (NSICT ref.)', cost: '₹6,572 / 20ft · ₹9,858 / 40ft', basis: { en: 'Plus inland truck & stuffing', hi: 'अतिरिक्त ट्रांसपोर्ट व स्टफिंग' }, url: 'https://www.onslog.com/resources/sea-freight-cost-india-to-uae-usa-uk', label: 'Port Guide ↗' },
+    { cat: 'Port / Local', item: 'CHA Customs Clearance', cost: '₹4,000 – ₹10,000 / ship', basis: { en: 'ICEGATE shipping bill', hi: 'ICEGATE शिपिंग बिल' }, url: 'https://www.onslog.com/resources/sea-freight-cost-india-to-uae-usa-uk', label: 'Logistics ↗' },
+    { cat: 'Risk', item: 'Marine Cargo Insurance', cost: '0.05% – 0.5% of value', basis: { en: 'All FOB/CIF shipments', hi: 'सभी शिपमेंट्स हेतु बीमा' }, url: 'https://www.trade.gov.in/pages/certificate-of-origin', label: 'Trade Connect ↗' },
+  ];
+
+  const marketDuties = [
+    { market: { en: 'United States (USA)', hi: 'अमेरिका (USA)' }, badge: '14% Share', duty: { en: '0% on pepper, cinnamon & turmeric. Chilli: 2.5¢/kg whole, 5¢/kg ground. HS 0904–0910 exempt from 10% Section 301 duty (Note 52(b)).', hi: 'काली मिर्च, दालचीनी व हल्दी पर 0%। मिर्च: 2.5¢/kg साबुत, 5¢/kg पिसी। 10% सेक्शन 301 से छूट।' }, rules: { en: 'Free biennial FDA Facility Registration, Prior Notice, FSVP. Aflatoxin ≤ 20 ppb, EtO ≤ 7 ppm.', hi: 'फ्री FDA रजिस्ट्रेशन, Prior Notice व FSVP। एफ्लाटॉक्सिन ≤ 20 ppb, EtO ≤ 7 ppm।' }, links: [['FDA Systems ↗','https://www.access.fda.gov/'],['FDA Guide ↗','https://www.fda.gov/food/registration-food-facilities-and-other-submissions/online-registration-food-facilities']] },
+    { market: { en: 'United Kingdom (UK)', hi: 'यूनाइटेड किंगडम (UK)' }, badge: 'CETA Jul 2026', duty: { en: '0% whole spices. Ground pepper & chilli dropped 4% → 0% with proof of origin (9001/N954/U112).', hi: 'साबुत मसालों पर 0%। पिसी मिर्च व काली मिर्च 4% → 0% (ओरिजिन प्रूफ के साथ)।' }, rules: { en: 'IPAFFS pre-notification (cinnamon, turmeric, capsicum). Dover PHA fees £71–£159 + lab.', hi: 'IPAFFS नोटिस जरूरी। Dover PHA शुल्क £71–£159 + लैब।' }, links: [['e-CoO DGFT ↗','https://coo.dgft.gov.in/'],['Tariffs ↗','https://www.calcmytariff.com/product/spices-seasonings']] },
+    { market: { en: 'European Union (EU)', hi: 'यूरोपियन यूनियन (EU)' }, badge: 'GSP 2026–28', duty: { en: 'Ch. 9 keeps GSP: 0% on whole/ground pepper & chilli, cinnamon, turmeric. Sweet dried peppers 6.1%.', hi: 'Ch. 9 पर GSP लागू: साबुत/पिसी मिर्च, काली मिर्च, दालचीनी व हल्दी पर 0%।' }, rules: { en: 'Reg (EU) 2026/1206: 20% check on pepper/chilli/cinnamon. Turmeric needs health cert + lab. EtO 0.1/0.02 mg/kg.', hi: '20% बॉर्डर जाँच। हल्दी हेतु हेल्थ सर्टिफिकेट। EtO 0.1/0.02 mg/kg।' }, links: [['EU Tests ↗','https://indianspices.org.in/ESS_V2/mapping_list.php'],['EU Guide ↗','https://spicemodo.com/blog/cost-to-import-spices-from-india.html']] },
+    { market: { en: 'UAE / GCC', hi: 'UAE / खाड़ी देश' }, badge: '9%+5% · CEPA', duty: { en: '0% qualifying goods with DGFT CEPA CoO (general GCC tariff 5%).', hi: 'DGFT CEPA CoO से 0% ड्यूटी (सामान्य GCC दर 5%)।' }, rules: { en: 'Dubai Montaji registration (~AED 70), Halal, Arabic+English labels, ≥50% shelf life (min 6 mo).', hi: 'Montaji (~AED 70), हलाल, अरबी+अंग्रेज़ी लेबल व ≥6 माह शेल्फ लाइफ।' }, links: [['Dubai Municipality ↗','https://www.dm.gov.ae/'],['Food Safety ↗','https://www.dm.gov.ae/municipality-business/food-safety-department-2/food-safety-department/']] },
+  ];
+
+  const destProfiles = [
+    { t: { en: 'USA (14% · #1)', hi: 'अमेरिका (14% · #1)' }, d: { en: 'Oleoresins (₹1,477 Cr), pepper (₹468 Cr), curry blends (₹309 Cr), turmeric & chilli.', hi: 'ओलियोरेज़िन, काली मिर्च, करी ब्लेंड्स (₹309 Cr), हल्दी व मिर्च।' } },
+    { t: { en: 'China (12% · #2)', hi: 'चीन (12% · #2)' }, d: { en: 'Bulk red chilli (₹3,171 Cr) & mint (₹825 Cr). Cumin volume fell 76% in FY26.', hi: 'बल्क लाल मिर्च (₹3,171 Cr) व मिंट। जीरा आयात 76% घटा।' } },
+    { t: { en: 'UAE & Saudi (9%+5%)', hi: 'UAE व सऊदी (9%+5%)' }, d: { en: 'Top branded masala market: cardamom, cumin, turmeric & curry blends.', hi: 'ब्रांडेड मसालों का मुख्य बाज़ार: इलायची, जीरा, हल्दी व करी।' } },
+    { t: { en: 'UK (3%), EU & Aus', hi: 'UK, EU व ऑस्ट्रेलिया' }, d: { en: 'Diaspora retail packs & steam-sterilised powders. Strictest EtO limits.', hi: 'रिटेल मसाले व स्टीम-स्टरलाइज्ड पाउडर। सबसे सख्त EtO सीमा।' } },
+  ];
+
+  const websiteCategories = [
+    { cat: { en: 'Export Registration & Policy', hi: 'रजिस्ट्रेशन और नीति' }, desc: { en: 'Mandatory licences, codes & schemes', hi: 'अनिवार्य लाइसेंस, कोड व योजनाएँ' }, sites: [
+      { title: 'Spices Board India', url: 'https://www.indianspices.com/', desc: { en: 'Apex govt spice body & circulars.', hi: 'मुख्य सरकारी मसाला बोर्ड व नोटिफिकेशन।' } },
+      { title: 'CRES Registration', url: 'https://indianspices.org.in/CRES_new/e-r-o/exporters-registration/form/Registration.php', desc: { en: 'Mandatory CRES (= RCMC).', hi: 'अनिवार्य CRES (= RCMC)।' } },
+      { title: 'DGFT (IEC & e-RCMC)', url: 'https://www.dgft.gov.in/CP/', desc: { en: 'IEC (₹500) & policy portal.', hi: 'IEC कोड व एक्सपोर्ट नीति।' } },
+      { title: 'DGFT RoDTEP', url: 'https://www.dgft.gov.in/CP/?opt=rodtep', desc: { en: 'Appendix 4R rebate rates.', hi: 'आधिकारिक RoDTEP छूट दरें।' } },
+      { title: 'e-CoO Portal', url: 'https://coo.dgft.gov.in/', desc: { en: 'Online Certificate of Origin.', hi: 'ऑनलाइन ओरिजिन सर्टिफिकेट।' } },
+      { title: 'Trade Connect', url: 'https://www.trade.gov.in/pages/certificate-of-origin', desc: { en: 'Commerce CoO helpdesk.', hi: 'वाणिज्य मंत्रालय CoO हेल्पडेस्क।' } },
+      { title: 'FSSAI FoSCoS', url: 'https://foscos.fssai.gov.in/fee/SL', desc: { en: 'Central license (₹7,500/yr).', hi: 'सेंट्रल FSSAI लाइसेंस।' } },
+      { title: 'PQMS Phytosanitary', url: 'https://pqms.cgg.gov.in/pqms-angular/', desc: { en: 'Plant health certificates.', hi: 'फाइटॉसैनिटरी सर्टिफिकेट।' } },
+    ]},
+    { cat: { en: 'Export Data & Intel', hi: 'एक्सपोर्ट डेटा व रिपोर्ट' }, desc: { en: 'Official trade statistics & analysis', hi: 'आधिकारिक आँकड़े और बाज़ार विश्लेषण' }, sites: [
+      { title: 'Spices Board Exports', url: 'https://www.indianspices.com/export/major-itemwise-export.html', desc: { en: 'FY 2025–26 official summary.', hi: 'FY 2025–26 आधिकारिक सारांश।' } },
+      { title: 'Spices Board Trade Info', url: 'https://www.indianspices.com/box2info.html', desc: { en: 'Item & country-wise tables.', hi: 'मसाला व देश-वार टेबल।' } },
+      { title: 'Indian Trade Portal', url: 'https://indiantradeportal.in/vs.jsp?pid=2&productID=4544', desc: { en: 'Tariffs of 90+ countries.', hi: '90+ देशों की ड्यूटी जानकारी।' } },
+      { title: 'IBEF Spices', url: 'https://www.ibef.org/exports/spice-industry-india', desc: { en: 'Crop & quarterly highlights.', hi: 'फसल व तिमाही हाइलाइट्स।' } },
+      { title: 'India Spices Market', url: 'https://indiaspicesmarket.com/intelligence/curry-powder-mixes-exports', desc: { en: 'Curry powder blend intelligence.', hi: 'करी पाउडर ट्रेंड रिपोर्ट।' } },
+      { title: 'Top 10 Analysis (2026)', url: 'https://www.roadhook.in/foodblog/top-indian-spices-by-export-value', desc: { en: 'Cleaned FY26 data breakdown.', hi: 'FY26 डेटा का सरल विश्लेषण।' } },
+    ]},
+    { cat: { en: 'Live Prices & Auctions', hi: 'लाइव भाव व नीलामी' }, desc: { en: 'Spot mandis, e-auctions & FOB lists', hi: 'मंडी भाव, ई-नीलामी व FOB लिस्ट' }, sites: [
+      { title: 'NCDEX Live Spot', url: 'https://www.ncdex.com/markets/livespot', desc: { en: 'Jeera, Turmeric, Coriander, Pepper.', hi: 'जीरा, हल्दी, धनिया व काली मिर्च।' } },
+      { title: 'Cardamom e-Auctions', url: 'https://www.indianspices.com/marketing/price/domestic/daily-price.html', desc: { en: 'Daily Small/Large Cardamom.', hi: 'इलायची डेली ई-नीलामी।' } },
+      { title: 'SB Market Prices', url: 'https://www.indianspices.com/marketing/price/domestic/current-market-price.html', desc: { en: 'Domestic & global price reports.', hi: 'घरेलू व विदेशी बाज़ार भाव।' } },
+      { title: 'Agriwatch Spices', url: 'https://www.agriwatch.com/commodity/spices', desc: { en: 'Major Indian mandi hubs.', hi: 'प्रमुख मंडी हब ट्रैकर।' } },
+      { title: 'Commodity Board', url: 'https://commodity-board.com/turmeric-prices-hold-in-india-as-nizamabad-weakens-on-higher-arrivals', desc: { en: 'Weekly crop & FOB updates.', hi: 'साप्ताहिक फसल व FOB अपडेट।' } },
+      { title: 'Draba 2026 FOB List', url: 'https://www.drabaventures.com/blog/indian-spices-export-price-list-2026', desc: { en: '2026 FOB USD/MT & MOQs.', hi: '2026 FOB USD/MT गाइड।' } },
+      { title: 'Curry Price Trends', url: 'https://www.expertmarketresearch.com/price-forecast/curry-price-trends', desc: { en: 'Quarterly curry index.', hi: 'तिमाही करी प्राइस इंडेक्स।' } },
+    ]},
+    { cat: { en: 'Lab Testing & Quality', hi: 'लैब व क्वालिटी' }, desc: { en: 'Mandatory testing & approved labs', hi: 'अनिवार्य टेस्ट व मान्यता प्राप्त लैब' }, sites: [
+      { title: 'SB Mandatory Tests', url: 'https://indianspices.org.in/ESS_V2/mapping_list.php', desc: { en: 'Country + spice test mapper.', hi: 'देश अनुसार अनिवार्य जाँच।' } },
+      { title: 'Spices Board QEL Labs', url: 'https://www.indianspices.com/quality-evaluation-laboratory.html', desc: { en: 'Subsidized govt spice labs.', hi: 'सरकारी सब्सिडी लैब।' } },
+      { title: 'Auriga Research', url: 'https://aurigaresearch.com/testing/food-testing/spices/', desc: { en: 'NABL/SB-approved EtO & dye lab.', hi: 'NABL मान्यता प्राप्त लैब।' } },
+      { title: 'The Fair Labs', url: 'https://thefairlabs.com/spice-board-compliance-testing/', desc: { en: 'Commercial compliance testing.', hi: 'कमर्शियल एक्सपोर्ट टेस्टिंग।' } },
+    ]},
+    { cat: { en: 'Freight & Shipping', hi: 'फ्रेट व शिपिंग' }, desc: { en: 'Sea indices & air cargo quotes', hi: 'समुद्री इंडेक्स व एयर रेट्स' }, sites: [
+      { title: 'Drewry WCI', url: 'https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry', desc: { en: 'Weekly global 40ft index.', hi: 'वैश्विक 40ft भाड़ा इंडेक्स।' } },
+      { title: 'Freightos Calculator', url: 'https://www.freightos.com/freight-resources/container-shipping-cost-calculator-free-tool/', desc: { en: 'Free container estimate tool.', hi: 'फ्री शिपिंग खर्च कैलकुलेटर।' } },
+      { title: 'Maersk Quotes', url: 'https://www.maersk.com/prices-and-quotes', desc: { en: 'Ocean spot rate lookup.', hi: 'सीधी समुद्री भाड़ा दरें।' } },
+      { title: 'CMA CGM Finder', url: 'https://www.cma-cgm.com/ebusiness/prices-finder', desc: { en: 'Carrier public tariffs.', hi: 'पब्लिक शिपिंग टैरिफ।' } },
+      { title: 'Cogoport (UAE)', url: 'https://www.cogoport.com/en-IN/trade-lanes/india-uae', desc: { en: 'India–Gulf FCL schedules.', hi: 'भारत–गल्फ FCL शेड्यूल।' } },
+      { title: 'GoComet Index', url: 'https://www.gocomet.com/freight-shipping-rates-index-calculator', desc: { en: 'Live 20ft/40ft market index.', hi: 'लाइव कंटेनर भाड़ा इंडेक्स।' } },
+      { title: 'ONS Logistics', url: 'https://www.onslog.com/resources/sea-freight-cost-india-to-uae-usa-uk', desc: { en: 'LCL/FCL India → UAE/US/UK.', hi: 'LCL/FCL भाड़ा गाइड।' } },
+      { title: 'Interworld Cargo', url: 'https://www.interworldcargo.com/blogs/air-freight-cost-per-kg-from-india', desc: { en: 'Air freight per-kg rates.', hi: 'एयर कार्गो प्रति kg दरें।' } },
+    ]},
+    { cat: { en: 'Customs & Food Safety', hi: 'विदेशी कस्टम व सुरक्षा' }, desc: { en: 'Foreign food portals & tariffs', hi: 'विदेशी फूड सेफ्टी व टैरिफ' }, sites: [
+      { title: 'US FDA Systems', url: 'https://www.access.fda.gov/', desc: { en: 'Free biennial FDA registration.', hi: 'फ्री US FDA रजिस्ट्रेशन।' } },
+      { title: 'US FDA Guide', url: 'https://www.fda.gov/food/registration-food-facilities-and-other-submissions/online-registration-food-facilities', desc: { en: 'FSMA registration steps.', hi: 'FSMA नियम व गाइड।' } },
+      { title: 'Dubai Municipality', url: 'https://www.dm.gov.ae/', desc: { en: 'Montaji product registration.', hi: 'Montaji रजिस्ट्रेशन पोर्टल।' } },
+      { title: 'DM Food Safety', url: 'https://www.dm.gov.ae/municipality-business/food-safety-department-2/food-safety-department/', desc: { en: 'Arabic labels & shelf life.', hi: 'अरबी लेबल व शेल्फ लाइफ।' } },
+      { title: 'CalcMyTariff', url: 'https://www.calcmytariff.com/product/spices-seasonings', desc: { en: '2026 global spice tariffs.', hi: '2026 ग्लोबल टैरिफ तुलना।' } },
+      { title: 'SpiceModo Audit', url: 'https://spicemodo.com/blog/cost-to-import-spices-from-india.html', desc: { en: 'US/UK/EU 2026 duty guide.', hi: 'US/UK/EU ड्यूटी ऑडिट।' } },
+    ]},
+    { cat: { en: 'B2B Wholesale & FX', hi: 'B2B थोक व करेंसी' }, desc: { en: 'Suppliers & live FX feeds', hi: 'सप्लायर और फ्री FX API' }, sites: [
+      { title: 'IndiaMART', url: 'https://dir.indiamart.com/impcat/garam-masala.html', desc: { en: 'Bulk masala wholesale rates.', hi: 'बल्क होलसेल मसाला भाव।' } },
+      { title: 'ExportersIndia', url: 'https://www.exportersindia.com/indian-suppliers/cooking-spices.htm', desc: { en: 'Indian spice suppliers list.', hi: 'भारतीय मसाला सप्लायर।' } },
+      { title: 'go4WorldBusiness', url: 'https://www.go4worldbusiness.com/suppliers/biryani-masala.html', desc: { en: 'Global B2B trade leads.', hi: 'विदेशी B2B खरीदार।' } },
+      { title: 'Sunita Exports', url: 'https://www.sunitaexports.com/indian-masala-exporter/', desc: { en: 'Export blends reference.', hi: 'एक्सपोर्ट ब्लेंड रेफरेंस।' } },
+      { title: 'Frankfurter FX API', url: 'https://frankfurter.dev/', desc: { en: 'Free keyless live FX API.', hi: 'फ्री लाइव FX API।' } },
+      { title: 'Xe Currency', url: 'https://www.xe.com/currencyconverter/convert/?Amount=1&From=USD&To=INR', desc: { en: 'Live USD/INR converter.', hi: 'लाइव USD/INR कन्वर्टर।' } },
+    ]}
+  ];
+
+  // ---------- RENDER ----------
+  function renderChrome() {
+    const t = i18n[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('siteTitle').textContent = t.title;
+    document.getElementById('verifiedBadgeTop').textContent = t.verified(DB.meta.lastVerified);
+    document.getElementById('siteSubtitle').textContent = t.subtitle;
+    document.getElementById('globalSearch').placeholder = t.searchPh;
+    document.getElementById('clearSearch').textContent = t.clear;
+    document.getElementById('langEN').classList.toggle('active', lang === 'en');
+    document.getElementById('langHI').classList.toggle('active', lang === 'hi');
+    document.getElementById('currINR').classList.toggle('active', displayCurrency === 'INR');
+    document.getElementById('currUSD').classList.toggle('active', displayCurrency === 'USD');
+
+    document.getElementById('topNav').innerHTML = t.nav.map(([h,l]) => `<a href="${h}" class="nav-pill">${l}</a>`).join('');
+
+    const fx = getFx().toFixed(2);
+    document.getElementById('kpiGrid').innerHTML = [
+      [lang === 'hi' ? 'कुल एक्सपोर्ट (FY 2025–26)' : 'Total Exports (FY 2025–26)', `$${DB.meta.totalExportUsdB}B`, `₹${DB.meta.totalExportInrCr.toLocaleString('en-IN')} Cr`, ''],
+      [lang === 'hi' ? 'कुल मात्रा' : 'Total Volume', `${DB.meta.totalExportVolLakhMt}L MT`, `vs ${DB.meta.prevYearVolLakhMt}L MT FY25`, ''],
+      [lang === 'hi' ? 'करी पाउडर व ब्लेंड्स' : 'Curry Powder & Blends', `${fmtNum(DB.meta.curryPowderMt)} MT`, `+36% vol · $${Math.round(DB.meta.curryPowderUsdM)}M`, 'text-ok fw-bold'],
+      [lang === 'hi' ? 'लाइव USD / INR' : 'Live USD / INR', `₹${fx}`, `${DB.meta.fxSource || 'Ref'} · ${DB.meta.lastVerified}`, ''],
+    ].map(([l,v,s,c]) => `<div class="card"><div class="kpi-label">${l}</div><div class="kpi-val tabular">${v}</div><div class="kpi-sub tabular ${c}">${s}</div></div>`).join('');
+
+    const others = Object.entries(DB.meta.fxOther || {}).map(([k,v]) => `<span class="fx-pill tabular">1 USD = ${v} ${k}</span>`).join('');
+    document.getElementById('fxLiveStrip').innerHTML = `<span style="color:var(--muted);align-self:center;font-weight:600;">FX:</span><span class="fx-pill tabular">1 USD = ₹${fx}</span>${others}`;
+    document.getElementById('ovPortalsBtn').textContent = t.ovPortals;
+    document.getElementById('ovAdminBtn').textContent = t.ovAdmin;
+
+    const mapTxt = {
+      freshHeading: t.freshHeading, freshSub: t.freshSub, bDaily: t.bDaily, bPeriodic: t.bPeriodic, bFixed: t.bFixed,
+      exportHeading: t.exportHeading, tabSpices: t.tabSpices, tabCurry: t.tabCurry, tabDest: t.tabDest,
+      spicesChartTitle: t.spicesChartTitle, curryChartTitle: t.curryChartTitle, curryChartSub: t.curryChartSub,
+      destChartTitle: t.destChartTitle, destProfileTitle: t.destProfileTitle, priceHeading: t.priceHeading,
+      tabFob: t.tabFob, tabBlends: t.tabBlends, tabMandi: t.tabMandi, mandiFoot: t.mandiFoot,
+      ratesHeading: t.ratesHeading, ratesSub: t.ratesSub, checklistHeading: t.checklistHeading, checklistSub: t.checklistSub,
+      freightHeading: t.freightHeading, freightSub: t.freightSub, seaTitle: t.seaTitle, airTitle: t.airTitle,
+      dutiesHeading: t.dutiesHeading, dutiesSub: t.dutiesSub, calcHeading: t.calcHeading, calcSub: t.calcSub,
+      btnCsv: t.btnCsv, btnPrint: t.btnPrint, lblPreset: t.lblPreset, lblDest: t.lblDest, lblBase: t.lblBase,
+      lblPack: t.lblPack, lblWeight: t.lblWeight, lblFx: t.lblFx, lblLab: t.lblLab, lblPort: t.lblPort,
+      lblFreight: t.lblFreight, lblRodtep: t.lblRodtep, lblMargin: t.lblMargin, calcOutTitle: t.calcOutTitle,
+      outLblExf: t.outLblExf, outLblLocal: t.outLblLocal, outLblFob: t.outLblFob, outLblFreight: t.outLblFreight,
+      outLblRodtep: t.outLblRodtep, outLblCif: t.outLblCif, outLblQuote: t.outLblQuote, outLblQuoteAlt: t.outLblQuoteAlt,
+      outLblProfit: t.outLblProfit, webHeading: t.webHeading, webSub: t.webSub,
+    };
+    Object.entries(mapTxt).forEach(([id, txt]) => { const el = document.getElementById(id); if (el) el.textContent = txt; });
+    document.getElementById('priceSub').textContent = t.priceSub(fx);
+    document.getElementById('exportSub').innerHTML = t.exportSub;
+    document.getElementById('topSpicesFoot').innerHTML = t.topSpicesFoot;
+    document.getElementById('curryNote').innerHTML = t.curryNote;
+    document.getElementById('priceAlert').innerHTML = t.priceAlert;
+    document.getElementById('fobFoot').innerHTML = t.fobFoot;
+    document.getElementById('blendsFoot').innerHTML = t.blendsFoot;
+    document.getElementById('airFoot').innerHTML = t.airFoot;
+    document.getElementById('etoWarning').innerHTML = t.etoWarn;
+    document.getElementById('footerText').innerHTML = t.footerText;
+    document.getElementById('footerFx').textContent = `1 USD = ₹${fx}`;
+
+    const mkHead = (cols, numIdx = []) => `<tr>${cols.map((c,i) => `<th class="${numIdx.includes(i) ? 'num' : ''}">${c}</th>`).join('')}</tr>`;
+    document.getElementById('topSpicesHead').innerHTML = mkHead(t.topSpicesCols, [2,3,4,5,6]);
+    document.getElementById('curryHead').innerHTML = mkHead(t.curryCols, [1,2,3]);
+    document.getElementById('fobHead').innerHTML = mkHead(t.fobCols, [3,4,5,6]);
+    document.getElementById('blendsHead').innerHTML = mkHead(t.blendsCols, [3,4]);
+    document.getElementById('mandiHead').innerHTML = mkHead(t.mandiCols, [3,4]);
+    document.getElementById('feesHead').innerHTML = mkHead(t.feesCols);
+    document.getElementById('seaHead').innerHTML = mkHead(t.seaCols, [2,3,4]);
+    document.getElementById('airHead').innerHTML = mkHead(t.airCols, [2]);
+  }
+
+  function renderData() {
+    const fx = getFx();
+    const q = searchQuery.toLowerCase();
+
+    document.getElementById('freshnessGrid').innerHTML = freshnessItems.map(f => `
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+        <div>
+          <span class="badge badge-${f.freq}">${tx(f.badge)}</span>
+          <div style="font-weight:700;margin-top:6px;">${tx(f.title)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">${tx(f.desc)}</div>
+        </div>
+        <a href="${f.url}" target="_blank" rel="noopener noreferrer" style="font-size:12px;">${lang === 'hi' ? 'आधिकारिक स्रोत ↗' : 'Official source ↗'}</a>
+      </div>`).join('');
+
+    const maxSp = Math.max(1, ...DB.topSpices.map(s => s.valCr));
+    document.getElementById('topSpicesChart').innerHTML = DB.topSpices.map((s,i) => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="fw-bold">${s.rank}. ${tx(s.name)}</span><span class="tabular" style="color:var(--muted);">₹${s.valCr.toLocaleString('en-IN')} Cr (${s.share}%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(s.valCr/maxSp*100).toFixed(1)}%;background:${s.rank===7?'var(--accent)':seriesColors[i%6]};"></div></div>
+      </div>`).join('');
+
+    document.getElementById('topSpicesBody').innerHTML = DB.topSpices.filter(s => !q || `${s.name.en} ${s.name.hi} ${s.buyers}`.toLowerCase().includes(q)).map(s => `
+      <tr><td class="tabular">${s.rank}</td><td class="fw-bold nowrap">${tx(s.name)}</td><td class="num tabular">${fmtNum(s.vol)}</td><td class="num tabular fw-bold">${s.valCr.toLocaleString('en-IN')}</td><td class="num tabular">${s.share}%</td><td class="num tabular">${displayCurrency==='USD'?fmtUsd(s.avgInr/fx):fmtInr(s.avgInr)}</td><td class="num tabular fw-bold ${s.yoy>=0?'text-ok':'text-err'}">${s.yoy>=0?'+':''}${s.yoy.toFixed(1)}%</td><td style="color:var(--muted);">${s.buyers}</td></tr>`).join('');
+
+    const maxU = 290, W = 520, H = 200, pL = 44, pB = 30, pT = 22, pR = 14, pW = W-pL-pR, pH = H-pT-pB;
+    const bW = DB.curryTrend.length ? (pW / DB.curryTrend.length * 0.56) : 40;
+    const grid = [0,100,200,260].map(v => { const y = pT + pH - (v/maxU)*pH; return `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3"/><text x="${pL-7}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--muted)">$${v}</text>`; }).join('');
+    const bars = DB.curryTrend.map((d,i) => { const cx = pL + (i+0.5)*(pW/DB.curryTrend.length), h = (d.usdM/maxU)*pH, y = pT+pH-h; return `<rect x="${cx-bW/2}" y="${y}" width="${bW}" height="${h}" rx="5" fill="${i===DB.curryTrend.length-1?'var(--accent)':'var(--c2)'}"/><text x="${cx}" y="${y-6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">$${d.usdM.toFixed(0)}M</text><text x="${cx}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--muted)">${d.year}</text>`; }).join('');
+    document.getElementById('curryChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${grid}${bars}</svg>`;
+    document.getElementById('curryBody').innerHTML = DB.curryTrend.map(d => `<tr><td class="fw-bold">${d.year}</td><td class="num tabular">${fmtNum(d.vol)}</td><td class="num tabular fw-bold">$${d.usdM.toFixed(2)}M</td><td class="num tabular">${fmtUsd(d.usdM*1e6/d.vol,0)}</td></tr>`).join('');
+
+    document.getElementById('destChart').innerHTML = DB.destinations.filter(d => !q || d.name.toLowerCase().includes(q)).map((d,i) => `
+      <div class="bar-row"><div class="bar-meta"><span class="fw-bold">${i+1}. ${d.name}</span><span class="tabular" style="color:var(--muted);">${d.pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${(d.pct/14*100).toFixed(1)}%;background:${i<3?'var(--accent)':seriesColors[i%6]};"></div></div></div>`).join('');
+    document.getElementById('destProfileList').innerHTML = destProfiles.map(p => `<div class="card-alt"><div class="fw-bold">${tx(p.t)}</div><div style="color:var(--muted);margin-top:2px;">${tx(p.d)}</div></div>`).join('');
+
+    document.getElementById('fobPriceBody').innerHTML = DB.fobPrices.filter(p => !q || `${p.name} ${p.hsn} ${p.form}`.toLowerCase().includes(q)).map(p => {
+      const kg = displayCurrency==='USD' ? `${fmtUsd(p.minUsd/1000)} – ${fmtUsd(p.maxUsd/1000)}` : `${fmtInr(p.minUsd/1000*fx)} – ${fmtInr(p.maxUsd/1000*fx)}`;
+      const mt = displayCurrency==='USD' ? `${fmtUsd(p.minUsd,0)} – ${fmtUsd(p.maxUsd,0)}` : `${fmtInr(p.minUsd*fx/100000,2)}L – ${fmtInr(p.maxUsd*fx/100000,2)}L`;
+      const warn = /rally|auction|high/i.test(p.status);
+      return `<tr><td class="fw-bold nowrap">${p.name}</td><td class="mono nowrap" style="color:var(--muted);">${p.hsn}</td><td style="color:var(--muted);">${p.form}</td><td class="num tabular fw-bold">${kg}</td><td class="num tabular">${mt}</td><td class="num tabular">${p.fcl}</td><td class="num tabular">${p.rodtep}</td><td class="nowrap"><span class="badge ${warn?'badge-warn':'badge-muted'}">${p.status}</span></td></tr>`;
+    }).join('');
+
+    document.getElementById('blendsPriceBody').innerHTML = DB.blendedPrices.filter(p => !q || `${p.name} ${p.hsn} ${p.note}`.toLowerCase().includes(q)).map(p => {
+      const kg = displayCurrency==='USD' ? `${fmtUsd(p.minInr/fx)} – ${fmtUsd(p.maxInr/fx)}` : `${fmtInr(p.minInr)} – ${fmtInr(p.maxInr)}`;
+      const mt = displayCurrency==='USD' ? `${fmtUsd(p.minInr*1000/fx,0)} – ${fmtUsd(p.maxInr*1000/fx,0)}` : `${fmtInr(p.minInr/100,2)}L – ${fmtInr(p.maxInr/100,2)}L`;
+      return `<tr><td class="fw-bold">${p.name}</td><td class="mono nowrap" style="color:var(--muted);">${p.hsn}</td><td style="color:var(--muted);">${p.form}</td><td class="num tabular fw-bold">${kg}</td><td class="num tabular">${mt}</td><td style="color:var(--muted);">${p.note}</td></tr>`;
+    }).join('');
+
+    document.getElementById('mandiPriceBody').innerHTML = DB.mandiPrices.filter(p => !q || `${p.name} ${p.hub}`.toLowerCase().includes(q)).map(p => `
+      <tr><td class="fw-bold nowrap">${p.name}</td><td>${p.hub}</td><td class="nowrap" style="color:var(--muted);">${p.date}</td><td class="num tabular fw-bold">${displayCurrency==='USD'?fmtUsd(p.inrKg/fx):fmtInr(p.inrKg,2)}</td><td class="num tabular" style="color:var(--muted);">${p.unit}</td><td class="nowrap"><a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.label} ↗</a></td></tr>`).join('');
+
+    document.getElementById('taxCardsGrid').innerHTML = taxCards.map(c => `<div class="card"><div class="kpi-label">${tx(c.lbl)}</div><div class="kpi-val tabular ${c.cls}">${c.val}</div><div class="kpi-sub">${tx(c.sub)}</div>${c.url?`<a href="${c.url}" target="_blank" rel="noopener noreferrer" style="font-size:12px;display:inline-block;margin-top:4px;">DGFT ↗</a>`:''}</div>`).join('');
+    document.getElementById('feesBody').innerHTML = fees.filter(f => !q || `${f.cat} ${f.item} ${f.basis.en} ${f.basis.hi}`.toLowerCase().includes(q)).map(f => `<tr><td><span class="badge badge-muted">${f.cat}</span></td><td class="fw-bold">${f.item}</td><td class="tabular fw-bold">${f.cost}</td><td style="color:var(--muted);">${tx(f.basis)}</td><td class="nowrap"><a href="${f.url}" target="_blank" rel="noopener noreferrer">${f.label}</a></td></tr>`).join('');
+
+    document.getElementById('stepsGrid').innerHTML = exportSteps.map(s => `<div class="card"><div class="mono" style="font-size:12px;color:var(--accent);font-weight:700;">STEP ${s.n}</div><div style="font-weight:700;margin-top:4px;">${tx(s.t)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">${tx(s.d)}</div></div>`).join('');
+
+    document.getElementById('seaFreightBody').innerHTML = DB.seaFreight.map(s => `<tr><td class="fw-bold nowrap">${s.dest}</td><td class="nowrap" style="color:var(--muted);">${s.transit}</td><td class="num tabular">${s.lcl}</td><td class="num tabular fw-bold">${s.f20}</td><td class="num tabular">${s.f40}</td><td style="color:var(--muted);">${s.basis}</td></tr>`).join('');
+    document.getElementById('airFreightBody').innerHTML = DB.airFreight.map(a => `<tr><td class="fw-bold">${a.dest}</td><td class="nowrap" style="color:var(--muted);">${a.transit}</td><td class="num tabular fw-bold">${a.rate}</td></tr>`).join('');
+
+    document.getElementById('dutiesGrid').innerHTML = marketDuties.filter(d => !q || `${d.market.en} ${d.market.hi} ${d.duty.en}`.toLowerCase().includes(q)).map(d => `
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;"><strong>${tx(d.market)}</strong><span class="badge badge-muted">${d.badge}</span></div>
+          <p style="margin:0 0 6px;font-size:12px;"><strong>${lang==='hi'?'ड्यूटी:':'Duty:'}</strong> <span style="color:var(--muted);">${tx(d.duty)}</span></p>
+          <p style="margin:0;font-size:12px;"><strong>${lang==='hi'?'नियम:':'Compliance:'}</strong> <span style="color:var(--muted);">${tx(d.rules)}</span></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid var(--border);">${d.links.map(([l,u]) => `<a class="btn-outline" href="${u}" target="_blank" rel="noopener noreferrer">${l}</a>`).join('')}</div>
+      </div>`).join('');
+
+    // Directory
+    const cats = ['All', ...websiteCategories.map(c => c.cat.en)];
+    document.getElementById('siteCatFilters').innerHTML = cats.map(key => {
+      const o = websiteCategories.find(c => c.cat.en === key);
+      const lbl = key === 'All' ? i18n[lang].allCats : tx(o.cat).split('&')[0].split('और')[0].trim();
+      return `<button type="button" class="tab-btn" aria-selected="${activeSiteCat === key}" onclick="setSiteCat('${key.replace(/'/g, "\\'")}')">${lbl}</button>`;
+    }).join('');
+
+    const groups = websiteCategories.filter(g => activeSiteCat === 'All' || g.cat.en === activeSiteCat)
+      .map(g => ({ ...g, sites: g.sites.filter(s => !q || `${g.cat.en} ${g.cat.hi} ${s.title} ${s.desc.en} ${s.desc.hi} ${s.url}`.toLowerCase().includes(q)) }))
+      .filter(g => g.sites.length);
+
+    document.getElementById('websitesContainer').innerHTML = groups.map(g => `
+      <div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <strong>${tx(g.cat)} <span style="color:var(--muted);font-weight:400;">(${g.sites.length})</span></strong>
+          <span style="font-size:12px;color:var(--muted);">${tx(g.desc)}</span>
+        </div>
+        <div class="sites-grid">
+          ${g.sites.map(s => {
+            let host = s.url; try { host = new URL(s.url).hostname.replace(/^www\./,''); } catch(e){}
+            return `<a class="site-card" href="${s.url}" target="_blank" rel="noopener noreferrer"><div><div class="site-card-title"><span>${s.title}</span><span>↗</span></div><p>${tx(s.desc)}</p></div><div class="site-host mono">${host}</div></a>`;
+          }).join('')}
+        </div>
+      </div>`).join('') || `<div class="card" style="text-align:center;color:var(--muted);">—</div>`;
+  }
+
+  // ---------- CALCULATOR ----------
+  const presets = {
+    curry: { base: 250, pack: 35, weight: 15000, rodtep: 1.0 },
+    garam: { base: 340, pack: 45, weight: 15000, rodtep: 1.0 },
+    biryani: { base: 420, pack: 45, weight: 10000, rodtep: 1.0 },
+    turmeric: { base: 215, pack: 25, weight: 16000, rodtep: 1.0 },
+    chilli: { base: 220, pack: 25, weight: 15000, rodtep: 1.0 },
+    cumin: { base: 280, pack: 25, weight: 16000, rodtep: 1.0 },
+    pepper: { base: 766, pack: 20, weight: 16000, rodtep: 0.9 },
+  };
+  function applyDest() {
+    const val = document.getElementById('calcDest').value;
+    const w = Math.max(1, parseFloat(document.getElementById('calcWeight').value) || 1);
+    const fx = getFx();
+    const map = { 'uae-sea': 160000, 'uk-sea': 110000, 'eu-sea': Math.round(4650*fx), 'usa-sea': 140000, 'uae-air': Math.round(260*w), 'uk-air': Math.round(450*w), 'usa-air': Math.round(550*w), 'aus-air': Math.round(650*w) };
+    document.getElementById('calcFreight').value = map[val] ?? 160000;
+  }
+  function updateCalc() {
+    const base = +document.getElementById('calcBase').value || 0;
+    const pack = +document.getElementById('calcPack').value || 0;
+    const w = Math.max(1, +document.getElementById('calcWeight').value || 1);
+    const fx = getFx();
+    const lab = +document.getElementById('calcLab').value || 0;
+    const port = +document.getElementById('calcPort').value || 0;
+    const freight = +document.getElementById('calcFreight').value || 0;
+    const rodtep = +document.getElementById('calcRodtep').value || 0;
+    const margin = +document.getElementById('calcMargin').value || 0;
+
+    document.getElementById('marginVal').textContent = margin;
+    const exfKg = base + pack, localKg = (lab + port) / w, fobKg = exfKg + localKg;
+    const fInsKg = (freight / w) + fobKg * 0.0025, rKg = fobKg * (rodtep / 100);
+    const cifKg = fobKg + fInsKg - rKg;
+    const qInr = cifKg / Math.max(0.05, 1 - margin / 100), qUsd = qInr / fx;
+    const profit = (qInr - cifKg) * w;
+    lastCalcData = { exfKg, localKg, fobKg, fInsKg, rKg, cifKg, qInr, qUsd, profit, w, fx, margin };
+
+    document.getElementById('outExf').textContent = `${fmtInr(exfKg,1)} (${fmtUsd(exfKg/fx)})`;
+    document.getElementById('outLocal').textContent = `${fmtInr(localKg,1)} (${fmtUsd(localKg/fx)})`;
+    document.getElementById('outFob').textContent = `${fmtInr(fobKg,1)} (${fmtUsd(fobKg/fx)})`;
+    document.getElementById('outFreightKg').textContent = `${fmtInr(fInsKg,1)} (${fmtUsd(fInsKg/fx)})`;
+    document.getElementById('outRodtep').textContent = `-${fmtInr(rKg,2)} (-${fmtUsd(rKg/fx)})`;
+    document.getElementById('outCif').textContent = `${fmtInr(cifKg,1)} (${fmtUsd(cifKg/fx)})`;
+    document.getElementById('outQuoteUsd').textContent = `${fmtUsd(qUsd)} / kg`;
+    document.getElementById('outQuoteAlt').textContent = `${fmtInr(qInr,1)}/kg · ${fmtUsd(qUsd*1000,0)}/MT`;
+    document.getElementById('outProfit').textContent = `${fmtInr(profit,0)} (${fmtUsd(profit/fx,0)})`;
+  }
+
+  function downloadCsv() {
+    const d = lastCalcData;
+    const rows = [
+      ['Field','INR','USD'],
+      ['Product', document.getElementById('calcPreset').selectedOptions[0].text, ''],
+      ['Destination', document.getElementById('calcDest').selectedOptions[0].text, ''],
+      ['Weight (kg)', d.w, ''],
+      ['FX (INR/USD)', d.fx, ''],
+      ['Ex-Factory + Packing / kg', d.exfKg.toFixed(2), (d.exfKg/d.fx).toFixed(2)],
+      ['Lab + Port + CHA / kg', d.localKg.toFixed(2), (d.localKg/d.fx).toFixed(2)],
+      ['FOB Cost / kg', d.fobKg.toFixed(2), (d.fobKg/d.fx).toFixed(2)],
+      ['Freight + Ins / kg', d.fInsKg.toFixed(2), (d.fInsKg/d.fx).toFixed(2)],
+      ['Less RoDTEP / kg', (-d.rKg).toFixed(2), (-d.rKg/d.fx).toFixed(2)],
+      ['Net CIF Cost / kg', d.cifKg.toFixed(2), (d.cifKg/d.fx).toFixed(2)],
+      ['Margin %', d.margin+'%', ''],
+      ['Buyer Quote CIF / kg', d.qInr.toFixed(2), d.qUsd.toFixed(2)],
+      ['Buyer Quote CIF / MT', (d.qInr*1000).toFixed(0), (d.qUsd*1000).toFixed(0)],
+      ['Est Profit', d.profit.toFixed(0), (d.profit/d.fx).toFixed(0)],
+    ];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'masala-export-quote.csv';
+    a.click();
+  }
+
+  function renderAll() {
+    renderChrome();
+    renderData();
+    const banner = document.getElementById('searchBanner');
+    if (searchQuery.trim()) {
+      banner.classList.remove('hidden');
+      document.getElementById('searchSummary').innerHTML = i18n[lang].filtering(searchQuery.trim());
+    } else banner.classList.add('hidden');
+  }
+
+  window.setSiteCat = (k) => { activeSiteCat = k; renderData(); };
+  document.getElementById('langEN').addEventListener('click', () => { lang='en'; localStorage.setItem('lang','en'); renderAll(); });
+  document.getElementById('langHI').addEventListener('click', () => { lang='hi'; localStorage.setItem('lang','hi'); renderAll(); });
+  document.getElementById('currINR').addEventListener('click', () => { displayCurrency='INR'; renderAll(); });
+  document.getElementById('currUSD').addEventListener('click', () => { displayCurrency='USD'; renderAll(); });
+  document.getElementById('globalSearch').addEventListener('input', e => { searchQuery = e.target.value; renderAll(); });
+  document.getElementById('clearSearch').addEventListener('click', () => { searchQuery=''; document.getElementById('globalSearch').value=''; renderAll(); });
+  document.getElementById('btnCsv').addEventListener('click', downloadCsv);
+
+  document.querySelectorAll('[data-export-tab]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-export-tab]').forEach(b => b.setAttribute('aria-selected', b === btn));
+    ['spices','curry','destinations'].forEach(id => document.getElementById('exportPanel-'+id).classList.toggle('hidden', id !== btn.dataset.exportTab));
+  }));
+  document.querySelectorAll('[data-price-tab]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-price-tab]').forEach(b => b.setAttribute('aria-selected', b === btn));
+    ['fob','blends','mandi'].forEach(id => document.getElementById('pricePanel-'+id).classList.toggle('hidden', id !== btn.dataset.priceTab));
+  }));
+
+  document.getElementById('calcPreset').addEventListener('change', e => {
+    const p = presets[e.target.value]; if (!p) return;
+    document.getElementById('calcBase').value = p.base;
+    document.getElementById('calcPack').value = p.pack;
+    document.getElementById('calcWeight').value = p.weight;
+    document.getElementById('calcRodtep').value = p.rodtep;
+    applyDest(); updateCalc();
+  });
+  document.getElementById('calcDest').addEventListener('change', () => { applyDest(); updateCalc(); });
+  ['calcBase','calcPack','calcWeight','calcFx','calcLab','calcPort','calcFreight','calcRodtep','calcMargin'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => { if (id === 'calcFx') renderAll(); updateCalc(); });
+  });
+
+  // Boot: load ./data.json + optional live FX from free keyless Frankfurter API
+  async function boot() {
+    try {
+      const r = await fetch('./data.json', { cache: 'no-store' });
+      if (r.ok) {
+        DB = await r.json();
+        document.getElementById('calcFx').value = DB.meta.fxUsdInr;
+      }
+    } catch (e) { /* offline or file:// fallback */ }
+
+    renderAll();
+    updateCalc();
+
+    // Free keyless live FX refresh (open CORS)
+    try {
+      const fxRes = await fetch('https://api.frankfurter.dev/v2/rates?base=usd&quotes=inr,eur,gbp,aed,aud,cad');
+      if (fxRes.ok) {
+        const list = await fxRes.json();
+        if (Array.isArray(list) && list.length) {
+          const map = {}; let dt = '';
+          list.forEach(item => { map[item.quote.toUpperCase()] = item.rate; if (item.date > dt) dt = item.date; });
+          if (map.INR) {
+            DB.meta.fxUsdInr = +map.INR.toFixed(2);
+            DB.meta.fxSource = 'Frankfurter Live';
+            if (dt) DB.meta.lastVerified = dt;
+            document.getElementById('calcFx').value = DB.meta.fxUsdInr;
+          }
+          ['EUR','GBP','AED','AUD','CAD'].forEach(k => { if (map[k]) DB.meta.fxOther[k] = +map[k].toFixed(2); });
+          renderAll();
+          updateCalc();
+        }
+      }
+    } catch (e) { /* keep data.json rate silently */ }
+  }
+  boot();
+</script>
+</body>
+</html>
