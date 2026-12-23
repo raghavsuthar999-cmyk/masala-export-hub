@@ -1,14 +1,14 @@
 {
   "meta": {
-    "lastVerified": "2026-12-22",
-    "fxUsdInr": 92.78,
-    "fxSource": "Xe / Frankfurter Reference",
+    "lastVerified": "2026-12-23",
+    "fxUsdInr": 92.62,
+    "fxSource": "Frankfurter API (2026-12-23)",
     "fxOther": {
-      "EUR": 0.93,
-      "GBP": 0.78,
-      "AED": 3.67,
-      "AUD": 1.54,
-      "CAD": 1.44
+      "EUR": 0.9347,
+      "GBP": 0.7819,
+      "AED": 3.6725,
+      "AUD": 1.5401,
+      "CAD": 1.4359
     },
     "totalExportUsdB": 4.43,
     "totalExportInrCr": 39140.11,
@@ -20,87 +20,655 @@
     "curryPowderUsdM": 259.98
   },
   "mandiPrices": [
-    { "name": "Cumin (Jeera)", "hub": "Unjha, Gujarat", "date": "2026-12-22", "inrKg": 260.05, "unit": "₹26,004.65 / qtl", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Cumin (Jeera)", "hub": "Jodhpur, Rajasthan", "date": "2026-12-22", "inrKg": 261.00, "unit": "₹26,100.00 / qtl", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Turmeric (Farmer Polished)", "hub": "Nizamabad, Telangana", "date": "2026-12-22", "inrKg": 225.54, "unit": "₹22,553.95 / qtl", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Turmeric (Unpolished)", "hub": "Nizamabad, Telangana", "date": "2026-12-22", "inrKg": 209.26, "unit": "₹20,926.40 / qtl", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Turmeric (Rajapore)", "hub": "Sangli, Maharashtra", "date": "2026-12-22", "inrKg": 250.00, "unit": "₹25,000.00 / qtl", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Turmeric (Raw APMC Modal)", "hub": "Nizamabad APMC", "date": "2026-12-18", "inrKg": 161.06, "unit": "₹16,006–16,206 / qtl", "url": "https://commodity-board.com/turmeric-prices-hold-in-india-as-nizamabad-weakens-on-higher-arrivals", "label": "CMB" },
-    { "name": "Coriander (Dhaniya)", "hub": "Kota, Rajasthan", "date": "2026-12-22", "inrKg": 142.04, "unit": "₹14,203.85 / qtl", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Coriander (Dhaniya)", "hub": "Gondal, Gujarat", "date": "2026-12-22", "inrKg": 132.96, "unit": "₹13,295.60 / qtl", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Black Pepper", "hub": "Kochi, Kerala", "date": "2026-12-22", "inrKg": 766.15, "unit": "₹766.15 / kg", "url": "https://www.ncdex.com/markets/livespot", "label": "NCDEX" },
-    { "name": "Small Cardamom", "hub": "Spices Board e-Auction", "date": "2026-12-17", "inrKg": 2662.43, "unit": "₹2,662.43 / kg", "url": "https://www.indianspices.com/marketing/price/domestic/daily-price.html", "label": "Auction" },
-    { "name": "Large Cardamom", "hub": "Spices Board e-Auction", "date": "2026-12-17", "inrKg": 1375.00, "unit": "₹1,300–1,425 / kg", "url": "https://www.indianspices.com/marketing/price/domestic/daily-price.html", "label": "Auction" }
+    {
+      "name": "Cumin (Jeera)",
+      "hub": "Unjha, Gujarat",
+      "date": "2026-12-22",
+      "inrKg": 260.05,
+      "unit": "₹26,004.65 / qtl",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Cumin (Jeera)",
+      "hub": "Jodhpur, Rajasthan",
+      "date": "2026-12-22",
+      "inrKg": 261.0,
+      "unit": "₹26,100.00 / qtl",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Turmeric (Farmer Polished)",
+      "hub": "Nizamabad, Telangana",
+      "date": "2026-12-22",
+      "inrKg": 225.54,
+      "unit": "₹22,553.95 / qtl",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Turmeric (Unpolished)",
+      "hub": "Nizamabad, Telangana",
+      "date": "2026-12-22",
+      "inrKg": 209.26,
+      "unit": "₹20,926.40 / qtl",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Turmeric (Rajapore)",
+      "hub": "Sangli, Maharashtra",
+      "date": "2026-12-22",
+      "inrKg": 250.0,
+      "unit": "₹25,000.00 / qtl",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Turmeric (Raw APMC Modal)",
+      "hub": "Nizamabad APMC",
+      "date": "2026-12-18",
+      "inrKg": 161.06,
+      "unit": "₹16,006–16,206 / qtl",
+      "url": "https://commodity-board.com/turmeric-prices-hold-in-india-as-nizamabad-weakens-on-higher-arrivals",
+      "label": "CMB"
+    },
+    {
+      "name": "Coriander (Dhaniya)",
+      "hub": "Kota, Rajasthan",
+      "date": "2026-12-22",
+      "inrKg": 142.04,
+      "unit": "₹14,203.85 / qtl",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Coriander (Dhaniya)",
+      "hub": "Gondal, Gujarat",
+      "date": "2026-12-22",
+      "inrKg": 132.96,
+      "unit": "₹13,295.60 / qtl",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Black Pepper",
+      "hub": "Kochi, Kerala",
+      "date": "2026-12-22",
+      "inrKg": 766.15,
+      "unit": "₹766.15 / kg",
+      "url": "https://www.ncdex.com/markets/livespot",
+      "label": "NCDEX"
+    },
+    {
+      "name": "Small Cardamom",
+      "hub": "Spices Board e-Auction",
+      "date": "2026-12-17",
+      "inrKg": 2662.43,
+      "unit": "₹2,662.43 / kg",
+      "url": "https://www.indianspices.com/marketing/price/domestic/daily-price.html",
+      "label": "Auction"
+    },
+    {
+      "name": "Large Cardamom",
+      "hub": "Spices Board e-Auction",
+      "date": "2026-12-17",
+      "inrKg": 1375.0,
+      "unit": "₹1,300–1,425 / kg",
+      "url": "https://www.indianspices.com/marketing/price/domestic/daily-price.html",
+      "label": "Auction"
+    }
   ],
   "seaFreight": [
-    { "dest": "UAE (Jebel Ali)", "transit": "9–15 days", "lcl": "₹3,000 – ₹6,000", "f20": "₹1.20 – ₹2.50L", "f40": "₹1.80 – ₹3.50L", "basis": "Forwarder (2026)" },
-    { "dest": "Saudi Arabia (Dammam)", "transit": "12–18 days", "lcl": "—", "f20": "~$4,700", "f40": "~$5,700", "basis": "Spot (Jun 2026)" },
-    { "dest": "UK", "transit": "18–25 days", "lcl": "₹5,000 – ₹9,000", "f20": "₹70K – ₹1.20L+", "f40": "₹1.00 – ₹1.80L+", "basis": "Base guide" },
-    { "dest": "EU (Antwerp / Valencia)", "transit": "22–30 days", "lcl": "—", "f20": "$4,650 – $4,750", "f40": "$4,650 – $4,750", "basis": "FAK base (Aug 26)" },
-    { "dest": "USA", "transit": "25–35 days", "lcl": "₹6,000 – ₹10,000", "f20": "₹80K – ₹1.40L+", "f40": "₹1.20 – ₹2.20L+", "basis": "Base guide" }
+    {
+      "dest": "UAE (Jebel Ali)",
+      "transit": "9–15 days",
+      "lcl": "₹3,000 – ₹6,000",
+      "f20": "₹1.20 – ₹2.50L",
+      "f40": "₹1.80 – ₹3.50L",
+      "basis": "Forwarder (2026)"
+    },
+    {
+      "dest": "Saudi Arabia (Dammam)",
+      "transit": "12–18 days",
+      "lcl": "—",
+      "f20": "~$4,700",
+      "f40": "~$5,700",
+      "basis": "Spot (Jun 2026)"
+    },
+    {
+      "dest": "UK",
+      "transit": "18–25 days",
+      "lcl": "₹5,000 – ₹9,000",
+      "f20": "₹70K – ₹1.20L+",
+      "f40": "₹1.00 – ₹1.80L+",
+      "basis": "Base guide"
+    },
+    {
+      "dest": "EU (Antwerp / Valencia)",
+      "transit": "22–30 days",
+      "lcl": "—",
+      "f20": "$4,650 – $4,750",
+      "f40": "$4,650 – $4,750",
+      "basis": "FAK base (Aug 26)"
+    },
+    {
+      "dest": "USA",
+      "transit": "25–35 days",
+      "lcl": "₹6,000 – ₹10,000",
+      "f20": "₹80K – ₹1.40L+",
+      "f40": "₹1.20 – ₹2.20L+",
+      "basis": "Base guide"
+    }
   ],
   "airFreight": [
-    { "dest": "UAE", "transit": "2–5 days", "rate": "₹180 – ₹600 / kg" },
-    { "dest": "UK", "transit": "3–6 days", "rate": "₹300 – ₹800 / kg" },
-    { "dest": "USA", "transit": "4–7 days", "rate": "₹350 – ₹900 / kg" },
-    { "dest": "Australia", "transit": "4–8 days", "rate": "₹450 – ₹950 / kg" }
+    {
+      "dest": "UAE",
+      "transit": "2–5 days",
+      "rate": "₹180 – ₹600 / kg"
+    },
+    {
+      "dest": "UK",
+      "transit": "3–6 days",
+      "rate": "₹300 – ₹800 / kg"
+    },
+    {
+      "dest": "USA",
+      "transit": "4–7 days",
+      "rate": "₹350 – ₹900 / kg"
+    },
+    {
+      "dest": "Australia",
+      "transit": "4–8 days",
+      "rate": "₹450 – ₹950 / kg"
+    }
   ],
   "fobPrices": [
-    { "name": "Red Chilli — Teja S17", "hsn": "0904 21", "form": "Whole dried, stem", "minUsd": 1200, "maxUsd": 1800, "fcl": "12–14 MT", "rodtep": "~0.6–1%", "status": "Baseline" },
-    { "name": "Red Chilli — S4 / Byadgi", "hsn": "0904 21", "form": "Whole dried", "minUsd": 1000, "maxUsd": 1600, "fcl": "12–14 MT", "rodtep": "~0.6–1%", "status": "Baseline" },
-    { "name": "Red Chilli — Kashmiri", "hsn": "0904 21", "form": "Whole dried (colour)", "minUsd": 1400, "maxUsd": 2200, "fcl": "12–14 MT", "rodtep": "~0.6–1%", "status": "Baseline" },
-    { "name": "Red Chilli Powder", "hsn": "0904 22", "form": "Ground, 25 kg bags", "minUsd": 1500, "maxUsd": 2500, "fcl": "15–18 MT", "rodtep": "~1.0%", "status": "Baseline" },
-    { "name": "Turmeric — Erode / Nizamabad", "hsn": "0910 30", "form": "Whole fingers / bulb", "minUsd": 1200, "maxUsd": 2100, "fcl": "14–16 MT", "rodtep": "1.0%", "status": "Rally (~€2.5/kg)" },
-    { "name": "Turmeric Powder", "hsn": "0910 30 30", "form": "Ground, std grade", "minUsd": 1500, "maxUsd": 2000, "fcl": "15–18 MT", "rodtep": "1.0%", "status": "Check live spot" },
-    { "name": "Cumin (Jeera) — Whole", "hsn": "0909 31", "form": "Gujarat / Rajasthan", "minUsd": 2000, "maxUsd": 3500, "fcl": "16–18 MT", "rodtep": "1.0%", "status": "Unjha ₹260/kg" },
-    { "name": "Cumin Powder", "hsn": "0909 32", "form": "Ground, 25 kg bags", "minUsd": 2200, "maxUsd": 3800, "fcl": "15–18 MT", "rodtep": "1.0%", "status": "Check live spot" },
-    { "name": "Coriander Seeds", "hsn": "0909 21", "form": "Whole Eagle / Scooter", "minUsd": 800, "maxUsd": 1400, "fcl": "18–20 MT", "rodtep": "~0.6–1%", "status": "Kota ₹142/kg" },
-    { "name": "Coriander Powder", "hsn": "0909 22", "form": "Ground", "minUsd": 1000, "maxUsd": 1600, "fcl": "15–18 MT", "rodtep": "~1.0%", "status": "Check live spot" },
-    { "name": "Black Pepper — Bold (550 GL+)", "hsn": "0904 11", "form": "Whole Malabar/Tellicherry", "minUsd": 4500, "maxUsd": 6500, "fcl": "16–18 MT", "rodtep": "0.9%", "status": "Rally (₹766/kg)" },
-    { "name": "Black Pepper — Light (500–549)", "hsn": "0904 11", "form": "Whole", "minUsd": 3800, "maxUsd": 5500, "fcl": "16–18 MT", "rodtep": "0.9%", "status": "Rally Dec 26" },
-    { "name": "White Pepper", "hsn": "0904 11", "form": "Whole", "minUsd": 5500, "maxUsd": 8000, "fcl": "16–18 MT", "rodtep": "0.9%", "status": "Rally Dec 26" },
-    { "name": "Green Cardamom Bold (7mm+)", "hsn": "0908 31", "form": "Whole Alleppey Green", "minUsd": 15000, "maxUsd": 25000, "fcl": "0.5–1 MT", "rodtep": "1.0%", "status": "Auction ₹2,662/kg" },
-    { "name": "Green Cardamom Med (6–7mm)", "hsn": "0908 31", "form": "Whole", "minUsd": 12000, "maxUsd": 18000, "fcl": "0.5–1 MT", "rodtep": "1.0%", "status": "High Dec 26" },
-    { "name": "Dried Ginger", "hsn": "0910 11", "form": "Whole dried fingers", "minUsd": 1200, "maxUsd": 1800, "fcl": "14–16 MT", "rodtep": "~0.6–1%", "status": "Baseline" },
-    { "name": "Fennel Seeds (Bold)", "hsn": "0909 61", "form": "Whole", "minUsd": 1200, "maxUsd": 1800, "fcl": "16–18 MT", "rodtep": "~0.6–1%", "status": "Baseline" },
-    { "name": "Fenugreek Seeds (Methi)", "hsn": "0910 99", "form": "Whole", "minUsd": 700, "maxUsd": 1100, "fcl": "18–20 MT", "rodtep": "~0.6–1%", "status": "Baseline" },
-    { "name": "Mustard Seeds (Yellow / Black)", "hsn": "1207 50", "form": "Whole", "minUsd": 600, "maxUsd": 1100, "fcl": "18–20 MT", "rodtep": "Check DGFT", "status": "Baseline" }
+    {
+      "name": "Red Chilli — Teja S17",
+      "hsn": "0904 21",
+      "form": "Whole dried, stem",
+      "minUsd": 1200,
+      "maxUsd": 1800,
+      "fcl": "12–14 MT",
+      "rodtep": "~0.6–1%",
+      "status": "Baseline"
+    },
+    {
+      "name": "Red Chilli — S4 / Byadgi",
+      "hsn": "0904 21",
+      "form": "Whole dried",
+      "minUsd": 1000,
+      "maxUsd": 1600,
+      "fcl": "12–14 MT",
+      "rodtep": "~0.6–1%",
+      "status": "Baseline"
+    },
+    {
+      "name": "Red Chilli — Kashmiri",
+      "hsn": "0904 21",
+      "form": "Whole dried (colour)",
+      "minUsd": 1400,
+      "maxUsd": 2200,
+      "fcl": "12–14 MT",
+      "rodtep": "~0.6–1%",
+      "status": "Baseline"
+    },
+    {
+      "name": "Red Chilli Powder",
+      "hsn": "0904 22",
+      "form": "Ground, 25 kg bags",
+      "minUsd": 1500,
+      "maxUsd": 2500,
+      "fcl": "15–18 MT",
+      "rodtep": "~1.0%",
+      "status": "Baseline"
+    },
+    {
+      "name": "Turmeric — Erode / Nizamabad",
+      "hsn": "0910 30",
+      "form": "Whole fingers / bulb",
+      "minUsd": 1200,
+      "maxUsd": 2100,
+      "fcl": "14–16 MT",
+      "rodtep": "1.0%",
+      "status": "Rally (~€2.5/kg)"
+    },
+    {
+      "name": "Turmeric Powder",
+      "hsn": "0910 30 30",
+      "form": "Ground, std grade",
+      "minUsd": 1500,
+      "maxUsd": 2000,
+      "fcl": "15–18 MT",
+      "rodtep": "1.0%",
+      "status": "Check live spot"
+    },
+    {
+      "name": "Cumin (Jeera) — Whole",
+      "hsn": "0909 31",
+      "form": "Gujarat / Rajasthan",
+      "minUsd": 2000,
+      "maxUsd": 3500,
+      "fcl": "16–18 MT",
+      "rodtep": "1.0%",
+      "status": "Unjha ₹260/kg"
+    },
+    {
+      "name": "Cumin Powder",
+      "hsn": "0909 32",
+      "form": "Ground, 25 kg bags",
+      "minUsd": 2200,
+      "maxUsd": 3800,
+      "fcl": "15–18 MT",
+      "rodtep": "1.0%",
+      "status": "Check live spot"
+    },
+    {
+      "name": "Coriander Seeds",
+      "hsn": "0909 21",
+      "form": "Whole Eagle / Scooter",
+      "minUsd": 800,
+      "maxUsd": 1400,
+      "fcl": "18–20 MT",
+      "rodtep": "~0.6–1%",
+      "status": "Kota ₹142/kg"
+    },
+    {
+      "name": "Coriander Powder",
+      "hsn": "0909 22",
+      "form": "Ground",
+      "minUsd": 1000,
+      "maxUsd": 1600,
+      "fcl": "15–18 MT",
+      "rodtep": "~1.0%",
+      "status": "Check live spot"
+    },
+    {
+      "name": "Black Pepper — Bold (550 GL+)",
+      "hsn": "0904 11",
+      "form": "Whole Malabar/Tellicherry",
+      "minUsd": 4500,
+      "maxUsd": 6500,
+      "fcl": "16–18 MT",
+      "rodtep": "0.9%",
+      "status": "Rally (₹766/kg)"
+    },
+    {
+      "name": "Black Pepper — Light (500–549)",
+      "hsn": "0904 11",
+      "form": "Whole",
+      "minUsd": 3800,
+      "maxUsd": 5500,
+      "fcl": "16–18 MT",
+      "rodtep": "0.9%",
+      "status": "Rally Dec 26"
+    },
+    {
+      "name": "White Pepper",
+      "hsn": "0904 11",
+      "form": "Whole",
+      "minUsd": 5500,
+      "maxUsd": 8000,
+      "fcl": "16–18 MT",
+      "rodtep": "0.9%",
+      "status": "Rally Dec 26"
+    },
+    {
+      "name": "Green Cardamom Bold (7mm+)",
+      "hsn": "0908 31",
+      "form": "Whole Alleppey Green",
+      "minUsd": 15000,
+      "maxUsd": 25000,
+      "fcl": "0.5–1 MT",
+      "rodtep": "1.0%",
+      "status": "Auction ₹2,662/kg"
+    },
+    {
+      "name": "Green Cardamom Med (6–7mm)",
+      "hsn": "0908 31",
+      "form": "Whole",
+      "minUsd": 12000,
+      "maxUsd": 18000,
+      "fcl": "0.5–1 MT",
+      "rodtep": "1.0%",
+      "status": "High Dec 26"
+    },
+    {
+      "name": "Dried Ginger",
+      "hsn": "0910 11",
+      "form": "Whole dried fingers",
+      "minUsd": 1200,
+      "maxUsd": 1800,
+      "fcl": "14–16 MT",
+      "rodtep": "~0.6–1%",
+      "status": "Baseline"
+    },
+    {
+      "name": "Fennel Seeds (Bold)",
+      "hsn": "0909 61",
+      "form": "Whole",
+      "minUsd": 1200,
+      "maxUsd": 1800,
+      "fcl": "16–18 MT",
+      "rodtep": "~0.6–1%",
+      "status": "Baseline"
+    },
+    {
+      "name": "Fenugreek Seeds (Methi)",
+      "hsn": "0910 99",
+      "form": "Whole",
+      "minUsd": 700,
+      "maxUsd": 1100,
+      "fcl": "18–20 MT",
+      "rodtep": "~0.6–1%",
+      "status": "Baseline"
+    },
+    {
+      "name": "Mustard Seeds (Yellow / Black)",
+      "hsn": "1207 50",
+      "form": "Whole",
+      "minUsd": 600,
+      "maxUsd": 1100,
+      "fcl": "18–20 MT",
+      "rodtep": "Check DGFT",
+      "status": "Baseline"
+    }
   ],
   "blendedPrices": [
-    { "name": "Curry Powder (Export Bulk)", "hsn": "0910 91 00", "form": "25 kg PP/kraft bags", "minInr": 230, "maxInr": 300, "note": "Q3 2026 India avg ~$2,600/MT; bulk starts ~$2,500/MT" },
-    { "name": "Garam Masala (Standard Bulk)", "hsn": "0910 / 2103", "form": "Powder, 1–25 kg", "minInr": 180, "maxInr": 350, "note": "Varies by cardamom/clove/mace ratio" },
-    { "name": "Garam Masala (Pure / Organic)", "hsn": "0910 / 2103", "form": "Export/organic grade", "minInr": 400, "maxInr": 600, "note": "NPOP/NOP/EU organic costs extra" },
-    { "name": "Whole Khada Garam Masala", "hsn": "0910 91 00", "form": "Whole spice mix", "minInr": 400, "maxInr": 750, "note": "Popular in retail pouches/jars abroad" },
-    { "name": "Biryani Masala (Bulk / Custom)", "hsn": "2103 90 40", "form": "Powder, private label", "minInr": 350, "maxInr": 585, "note": "High GCC, UK & diaspora foodservice demand" },
-    { "name": "Chaat Masala (Bulk)", "hsn": "2103 90 40", "form": "Powder", "minInr": 150, "maxInr": 300, "note": "Lower spice-cost base (salt/amchur)" },
-    { "name": "Tandoori Masala (Bulk)", "hsn": "2103 90 40", "form": "Natural colour powder", "minInr": 250, "maxInr": 400, "note": "No synthetic dyes for EU/UK/US export" },
-    { "name": "Sabji / Chole / Kitchen King / Sambar / Pav Bhaji", "hsn": "2103 90 40", "form": "Bulk / foodservice", "minInr": 150, "maxInr": 350, "note": "Orkla hiked blend prices >20% in late 2026" },
-    { "name": "Meat / Chicken Masala (Bulk)", "hsn": "2103 90 40", "form": "Powder", "minInr": 200, "maxInr": 480, "note": "Halal certificate boosts Gulf/Malaysia sales" }
+    {
+      "name": "Curry Powder (Export Bulk)",
+      "hsn": "0910 91 00",
+      "form": "25 kg PP/kraft bags",
+      "minInr": 230,
+      "maxInr": 300,
+      "note": "Q3 2026 India avg ~$2,600/MT; bulk starts ~$2,500/MT"
+    },
+    {
+      "name": "Garam Masala (Standard Bulk)",
+      "hsn": "0910 / 2103",
+      "form": "Powder, 1–25 kg",
+      "minInr": 180,
+      "maxInr": 350,
+      "note": "Varies by cardamom/clove/mace ratio"
+    },
+    {
+      "name": "Garam Masala (Pure / Organic)",
+      "hsn": "0910 / 2103",
+      "form": "Export/organic grade",
+      "minInr": 400,
+      "maxInr": 600,
+      "note": "NPOP/NOP/EU organic costs extra"
+    },
+    {
+      "name": "Whole Khada Garam Masala",
+      "hsn": "0910 91 00",
+      "form": "Whole spice mix",
+      "minInr": 400,
+      "maxInr": 750,
+      "note": "Popular in retail pouches/jars abroad"
+    },
+    {
+      "name": "Biryani Masala (Bulk / Custom)",
+      "hsn": "2103 90 40",
+      "form": "Powder, private label",
+      "minInr": 350,
+      "maxInr": 585,
+      "note": "High GCC, UK & diaspora foodservice demand"
+    },
+    {
+      "name": "Chaat Masala (Bulk)",
+      "hsn": "2103 90 40",
+      "form": "Powder",
+      "minInr": 150,
+      "maxInr": 300,
+      "note": "Lower spice-cost base (salt/amchur)"
+    },
+    {
+      "name": "Tandoori Masala (Bulk)",
+      "hsn": "2103 90 40",
+      "form": "Natural colour powder",
+      "minInr": 250,
+      "maxInr": 400,
+      "note": "No synthetic dyes for EU/UK/US export"
+    },
+    {
+      "name": "Sabji / Chole / Kitchen King / Sambar / Pav Bhaji",
+      "hsn": "2103 90 40",
+      "form": "Bulk / foodservice",
+      "minInr": 150,
+      "maxInr": 350,
+      "note": "Orkla hiked blend prices >20% in late 2026"
+    },
+    {
+      "name": "Meat / Chicken Masala (Bulk)",
+      "hsn": "2103 90 40",
+      "form": "Powder",
+      "minInr": 200,
+      "maxInr": 480,
+      "note": "Halal certificate boosts Gulf/Malaysia sales"
+    }
   ],
   "topSpices": [
-    { "rank": 1, "name": { "en": "Red Chilli", "hi": "लाल मिर्च" }, "vol": 683681, "valCr": 10395.6, "share": 27, "avgInr": 152, "yoy": -8.8, "buyers": "China, Thailand, Bangladesh, USA" },
-    { "rank": 2, "name": { "en": "Spice Oils & Oleoresins", "hi": "स्पाइस ऑयल व ओलियोरेज़िन" }, "vol": 20730, "valCr": 4670.8, "share": 12, "avgInr": 2253, "yoy": 3.0, "buyers": "USA, South Korea, Netherlands" },
-    { "rank": 3, "name": { "en": "Cumin (Jeera)", "hi": "जीरा (क्यूमिन)" }, "vol": 196800, "valCr": 4611.2, "share": 12, "avgInr": 234, "yoy": -25.4, "buyers": "UAE, Bangladesh, USA" },
-    { "rank": 4, "name": { "en": "Small Cardamom", "hi": "छोटी इलायची" }, "vol": 15050, "valCr": 3672.0, "share": 9, "avgInr": 2440, "yoy": 134.4, "buyers": "Saudi Arabia, UAE, Bangladesh" },
-    { "rank": 5, "name": { "en": "Mint Products", "hi": "मिंट उत्पाद" }, "vol": 23944, "valCr": 3135.3, "share": 8, "avgInr": 1309, "yoy": -11.3, "buyers": "China, USA, Germany" },
-    { "rank": 6, "name": { "en": "Turmeric", "hi": "हल्दी" }, "vol": 175896, "valCr": 2887.2, "share": 7, "avgInr": 164, "yoy": 0.1, "buyers": "USA, UAE, Bangladesh, Malaysia" },
-    { "rank": 7, "name": { "en": "Curry Powder & Paste", "hi": "करी पाउडर और पेस्ट (मसाला)" }, "vol": 104765, "valCr": 2296.1, "share": 6, "avgInr": 219, "yoy": 9.6, "buyers": "USA, UAE, UK" },
-    { "rank": 8, "name": { "en": "Ginger", "hi": "अदरक" }, "vol": 146257, "valCr": 1261.0, "share": 3, "avgInr": 86, "yoy": 18.7, "buyers": "Bangladesh, Morocco, USA, UAE" },
-    { "rank": 9, "name": { "en": "Black Pepper", "hi": "काली मिर्च" }, "vol": 19806, "valCr": 1217.1, "share": 3, "avgInr": 615, "yoy": 15.4, "buyers": "USA, UK, Canada" },
-    { "rank": 10, "name": { "en": "Coriander", "hi": "धनिया" }, "vol": 60211, "valCr": 679.7, "share": 2, "avgInr": 113, "yoy": 7.3, "buyers": "Seed spice markets" }
+    {
+      "rank": 1,
+      "name": {
+        "en": "Red Chilli",
+        "hi": "लाल मिर्च"
+      },
+      "vol": 683681,
+      "valCr": 10395.6,
+      "share": 27,
+      "avgInr": 152,
+      "yoy": -8.8,
+      "buyers": "China, Thailand, Bangladesh, USA"
+    },
+    {
+      "rank": 2,
+      "name": {
+        "en": "Spice Oils & Oleoresins",
+        "hi": "स्पाइस ऑयल व ओलियोरेज़िन"
+      },
+      "vol": 20730,
+      "valCr": 4670.8,
+      "share": 12,
+      "avgInr": 2253,
+      "yoy": 3.0,
+      "buyers": "USA, South Korea, Netherlands"
+    },
+    {
+      "rank": 3,
+      "name": {
+        "en": "Cumin (Jeera)",
+        "hi": "जीरा (क्यूमिन)"
+      },
+      "vol": 196800,
+      "valCr": 4611.2,
+      "share": 12,
+      "avgInr": 234,
+      "yoy": -25.4,
+      "buyers": "UAE, Bangladesh, USA"
+    },
+    {
+      "rank": 4,
+      "name": {
+        "en": "Small Cardamom",
+        "hi": "छोटी इलायची"
+      },
+      "vol": 15050,
+      "valCr": 3672.0,
+      "share": 9,
+      "avgInr": 2440,
+      "yoy": 134.4,
+      "buyers": "Saudi Arabia, UAE, Bangladesh"
+    },
+    {
+      "rank": 5,
+      "name": {
+        "en": "Mint Products",
+        "hi": "मिंट उत्पाद"
+      },
+      "vol": 23944,
+      "valCr": 3135.3,
+      "share": 8,
+      "avgInr": 1309,
+      "yoy": -11.3,
+      "buyers": "China, USA, Germany"
+    },
+    {
+      "rank": 6,
+      "name": {
+        "en": "Turmeric",
+        "hi": "हल्दी"
+      },
+      "vol": 175896,
+      "valCr": 2887.2,
+      "share": 7,
+      "avgInr": 164,
+      "yoy": 0.1,
+      "buyers": "USA, UAE, Bangladesh, Malaysia"
+    },
+    {
+      "rank": 7,
+      "name": {
+        "en": "Curry Powder & Paste",
+        "hi": "करी पाउडर और पेस्ट (मसाला)"
+      },
+      "vol": 104765,
+      "valCr": 2296.1,
+      "share": 6,
+      "avgInr": 219,
+      "yoy": 9.6,
+      "buyers": "USA, UAE, UK"
+    },
+    {
+      "rank": 8,
+      "name": {
+        "en": "Ginger",
+        "hi": "अदरक"
+      },
+      "vol": 146257,
+      "valCr": 1261.0,
+      "share": 3,
+      "avgInr": 86,
+      "yoy": 18.7,
+      "buyers": "Bangladesh, Morocco, USA, UAE"
+    },
+    {
+      "rank": 9,
+      "name": {
+        "en": "Black Pepper",
+        "hi": "काली मिर्च"
+      },
+      "vol": 19806,
+      "valCr": 1217.1,
+      "share": 3,
+      "avgInr": 615,
+      "yoy": 15.4,
+      "buyers": "USA, UK, Canada"
+    },
+    {
+      "rank": 10,
+      "name": {
+        "en": "Coriander",
+        "hi": "धनिया"
+      },
+      "vol": 60211,
+      "valCr": 679.7,
+      "share": 2,
+      "avgInr": 113,
+      "yoy": 7.3,
+      "buyers": "Seed spice markets"
+    }
   ],
   "curryTrend": [
-    { "year": "2021–22", "vol": 52479, "usdM": 155.41 },
-    { "year": "2022–23", "vol": 57924, "usdM": 176.33 },
-    { "year": "2023–24", "vol": 72421, "usdM": 212.26 },
-    { "year": "2024–25", "vol": 77151, "usdM": 247.59 },
-    { "year": "2025–26", "vol": 104765, "usdM": 259.98 }
+    {
+      "year": "2021–22",
+      "vol": 52479,
+      "usdM": 155.41
+    },
+    {
+      "year": "2022–23",
+      "vol": 57924,
+      "usdM": 176.33
+    },
+    {
+      "year": "2023–24",
+      "vol": 72421,
+      "usdM": 212.26
+    },
+    {
+      "year": "2024–25",
+      "vol": 77151,
+      "usdM": 247.59
+    },
+    {
+      "year": "2025–26",
+      "vol": 104765,
+      "usdM": 259.98
+    }
   ],
   "destinations": [
-    { "name": "USA", "pct": 14 }, { "name": "China", "pct": 12 }, { "name": "UAE", "pct": 9 },
-    { "name": "Bangladesh", "pct": 8 }, { "name": "Saudi Arabia", "pct": 5 }, { "name": "UK", "pct": 3 },
-    { "name": "Thailand", "pct": 3 }, { "name": "Malaysia", "pct": 3 }, { "name": "Indonesia", "pct": 3 },
-    { "name": "Sri Lanka", "pct": 2 }, { "name": "Germany", "pct": 2 }, { "name": "Netherlands", "pct": 2 },
-    { "name": "Canada", "pct": 2 }, { "name": "Nepal", "pct": 2 }, { "name": "Australia", "pct": 2 }
+    {
+      "name": "USA",
+      "pct": 14
+    },
+    {
+      "name": "China",
+      "pct": 12
+    },
+    {
+      "name": "UAE",
+      "pct": 9
+    },
+    {
+      "name": "Bangladesh",
+      "pct": 8
+    },
+    {
+      "name": "Saudi Arabia",
+      "pct": 5
+    },
+    {
+      "name": "UK",
+      "pct": 3
+    },
+    {
+      "name": "Thailand",
+      "pct": 3
+    },
+    {
+      "name": "Malaysia",
+      "pct": 3
+    },
+    {
+      "name": "Indonesia",
+      "pct": 3
+    },
+    {
+      "name": "Sri Lanka",
+      "pct": 2
+    },
+    {
+      "name": "Germany",
+      "pct": 2
+    },
+    {
+      "name": "Netherlands",
+      "pct": 2
+    },
+    {
+      "name": "Canada",
+      "pct": 2
+    },
+    {
+      "name": "Nepal",
+      "pct": 2
+    },
+    {
+      "name": "Australia",
+      "pct": 2
+    }
   ]
 }
