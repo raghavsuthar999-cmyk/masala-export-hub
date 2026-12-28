@@ -1,14 +1,14 @@
 {
   "meta": {
     "lastVerified": "2026-12-28",
-    "fxUsdInr": 92.8,
+    "fxUsdInr": 92.91,
     "fxSource": "Frankfurter API (2026-12-28)",
     "fxOther": {
-      "EUR": 0.935,
-      "GBP": 0.7821,
+      "EUR": 0.9351,
+      "GBP": 0.7823,
       "AED": 3.6725,
-      "AUD": 1.5358,
-      "CAD": 1.4355
+      "AUD": 1.5365,
+      "CAD": 1.4356
     },
     "totalExportUsdB": 4.43,
     "totalExportInrCr": 39140.11,
